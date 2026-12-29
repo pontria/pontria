@@ -290,7 +290,7 @@ def experiment():
             assert patched["allowedEndpoints"] == ["10.99.0.1:443", "10.99.0.2:443"], patched
             overlay = call("/networks", {"name": "lab-overlap", "type": "existing", "cidr": "10.99.0.0/25"}, expected=201)
             overlap_diag = call(f"/networks/{network['id']}/diagnostics")
-            assert any("chevauchant" in warning for warning in overlap_diag["warnings"]), overlap_diag
+            assert "CIDR overlaps network lab-overlap (10.99.0.0/25)." in overlap_diag["warnings"], overlap_diag
             assert len(call("/networks")) >= 2 and overlay["id"]
             print("Networks CRUD and overlap diagnostics passed", flush=True)
 
