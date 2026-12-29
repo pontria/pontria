@@ -1,0 +1,87 @@
+- name: bug
+  color: d73a4a
+  description: Unexpected behavior or regression
+- name: enhancement
+  color: a2eeef
+  description: New feature or improvement
+- name: question
+  color: d876e3
+  description: Usage or operations question
+- name: documentation
+  color: 0075ca
+  description: Documentation, guides or README
+- name: dependencies
+  color: 0366d6
+  description: Dependency or image updates
+- name: github-actions
+  color: 2088ff
+  description: CI/CD workflows and automation
+- name: docker
+  color: 2496ed
+  description: Docker images and configuration
+- name: needs-triage
+  color: fbca04
+  description: Needs review and prioritization by maintainers
+- name: help wanted
+  color: 008672
+  description: External contribution welcome
+- name: good first issue
+  color: 7057ff
+  description: Good starting point for a first contribution
+- name: pinned
+  color: 0052cc
+  description: Pinned issue, exempt from automatic closing
+- name: security
+  color: b60205
+  description: Security tracking (do not use for public reports)
+- name: roadmap
+  color: 5319e7
+  description: Planned or tracked on the roadmap
+- name: duplicate
+  color: cfd3d7
+  description: Already reported
+- name: invalid
+  color: e4e669
+  description: Incomplete or out-of-scope report
+- name: wontfix
+  color: ffffff
+  description: Will not be fixed
+- name: area:web
+  color: 1d76db
+  description: Next.js/Hono panel and API
+- name: area:worker
+  color: 0e8a16
+  description: OpenSSH/SFTP worker and durable tasks
+- name: area:packages
+  color: 5319e7
+  description: Shared monorepo libraries
+- name: area:database
+  color: 006b75
+  description: Prisma schema, migrations and SQLite
+- name: area:contracts
+  color: bfdadc
+  description: Zod and OpenAPI contracts
+- name: area:ui
+  color: c5def5
+  description: Design system and UI components
+- name: area:infra
+  color: f9d0c4
+  description: Docker, labs and deployment
+- name: area:tests
+  color: d4c5f9
+  description: Unit, integration, browser and Docker tests
+- name: area:docs
+  color: 0075ca
+  description: Documentation and design system
+- name: area:ci
+  color: "000000"
+  description: CI, workflows and repository tooling
+- name: release
+  color: 0e8a16
+  description: Publishing and release notes
+- name: stale
+  color: ffafcc
+  description: Inactive for a while, awaiting response
+- name: work-in-progress
+  color: fbca04
+  description: Work in progress, do not close automatically

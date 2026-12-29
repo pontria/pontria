@@ -1,0 +1,914 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id            String       @id @default(uuid())
+  name          String
+  email         String       @unique
+  emailVerified Boolean      @default(false)
+  image         String?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  accounts      Account[]
+  sessions      Session[]
+  memberships   Membership[]
+}
+
+model Session {
+  id        String   @id @default(uuid())
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Account {
+  id                     String    @id @default(uuid())
+  accountId              String
+  providerId             String
+  userId                 String
+  user                   User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken            String?
+  refreshToken           String?
+  idToken                String?
+  accessTokenExpiresAt   DateTime?
+  refreshTokenExpiresAt  DateTime?
+  scope                  String?
+  password               String?
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @updatedAt
+
+  @@unique([providerId, accountId])
+  @@index([userId])
+}
+
+model Verification {
+  id         String   @id @default(uuid())
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+}
+
+model Workspace {
+  id          String       @id @default(uuid())
+  instance    Int          @unique @default(1)
+  name        String
+  locale      String       @default("en")
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  memberships Membership[]
+  secrets     Secret[]
+  servers     Server[]
+  clusters    Cluster[]
+  accessPoints AccessPoint[]
+  operations  Operation[]
+  audits      Audit[]
+  networks    Network[]
+  plans       Plan[]
+  services    ServiceInstance[]
+  volumes     Volume[]
+  events      Event[]
+  backupPolicies BackupPolicy[]
+  backupRuns  BackupRun[]
+  restoreRuns RestoreRun[]
+  metricSamples MetricSample[]
+  alerts      Alert[]
+  dataTasks   DataTask[]
+  redisAcls   RedisAcl[]
+  volumePurges VolumePurgeRequest[]
+  serviceVolumePurges ServiceVolumePurge[]
+  backupStorage BackupStorage?
+  alertNotificationSettings AlertNotificationSettings?
+  alertNotifications AlertNotification[]
+}
+
+model BackupStorage {
+  id          String    @id @default(uuid())
+  workspaceId String    @unique
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  endpoint    String?
+  bucket      String?
+  region      String    @default("us-east-1")
+  port        Int       @default(443)
+  accessKey   String?
+  secretId    String?
+  caCert      String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+enum WorkspaceRole {
+  admin
+  operator
+  viewer
+}
+
+model Membership {
+  workspaceId String
+  userId      String
+  role        WorkspaceRole
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([workspaceId, userId])
+  @@index([userId])
+}
+
+model Secret {
+  id          String    @id @default(uuid())
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id])
+  kind        String
+  ciphertext  Bytes
+  nonce       Bytes
+  authTag     Bytes
+  keyId       String
+  version     Int       @default(1)
+  createdAt   DateTime  @default(now())
+
+  @@index([workspaceId])
+}
+
+model Server {
+  id          String    @id @default(uuid())
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id])
+  name        String
+  generation  Int       @default(1)
+  status        String            @default("draft")
+  networkId     String?
+  network       Network?          @relation(fields: [networkId], references: [id])
+  failureDomain String?
+  sshConnection SSHConnection?
+  observations  HostObservation[]
+  diagnostics   SSHDiagnostic[]
+  portReservations PortReservation[]
+  services          ServiceInstance[]
+  volumes           Volume[]
+  clusterMembers    ClusterMember[]
+  consensusMembers  ConsensusMember[]
+  accessReplicas AccessReplica[]
+
+  @@unique([workspaceId, name])
+}
+
+model Cluster {
+  id                String            @id @default(uuid())
+  workspaceId       String
+  workspace         Workspace         @relation(fields: [workspaceId], references: [id])
+  name              String
+  engine            String
+  generation        Int               @default(1)
+  status            String            @default("draft")
+  health            String            @default("unknown")
+  desiredSpec       Json?
+  desiredSpecHash   String?
+  observed          Json?
+  observedGeneration Int?
+  pkiSecretId       String?
+  credentialsSecretId String?
+  pendingCredentialsSecretId String?
+  pendingCredentialsAt DateTime?
+  version           String?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @default(now())
+  members           ClusterMember[]
+  consensus         ConsensusMember[]
+  accessPoints      AccessPoint[]
+  backupPolicies    BackupPolicy[]
+  backupRuns        BackupRun[]
+  restoreRuns       RestoreRun[]
+  databases         Database[]
+  roles             ClusterRole[]
+  dataTasks         DataTask[]
+  redisAcls         RedisAcl[]
+  volumePurges      VolumePurgeRequest[]
+  configRevisions   ClusterConfigRevision[]
+
+  @@unique([workspaceId, name])
+  @@index([workspaceId, status])
+}
+
+model ClusterMember {
+  id               String   @id @default(uuid())
+  clusterId        String
+  cluster          Cluster  @relation(fields: [clusterId], references: [id], onDelete: Cascade)
+  serverId         String
+  server           Server   @relation(fields: [serverId], references: [id])
+  stableMemberName String
+  actualRole       String   @default("unknown")
+  state            String   @default("unknown")
+  timeline         Int?
+  lagBytes         Int?
+  observed         Json?
+  lastObservedAt   DateTime?
+
+  @@unique([clusterId, stableMemberName])
+  @@unique([clusterId, serverId])
+}
+
+model ConsensusMember {
+  id             String   @id @default(uuid())
+  clusterId      String
+  cluster        Cluster  @relation(fields: [clusterId], references: [id], onDelete: Cascade)
+  serverId       String
+  server         Server   @relation(fields: [serverId], references: [id])
+  kind           String   @default("etcd")
+  configuredName String
+  state          String   @default("unknown")
+  observed       Json?
+  lastObservedAt DateTime?
+
+  @@unique([clusterId, configuredName])
+  @@unique([clusterId, serverId])
+}
+
+model Operation {
+  id                  String         @id @default(uuid())
+  workspaceId         String
+  workspace           Workspace      @relation(fields: [workspaceId], references: [id])
+  kind                String
+  state               String
+  idempotencyKey      String
+  createdAt           DateTime       @default(now())
+  planId              String?
+  plan                Plan?          @relation(fields: [planId], references: [id])
+  resourceKind        String?
+  resourceId          String?
+  resourceGeneration  Int            @default(1)
+  attempt             Int            @default(0)
+  ownerLease          String?
+  leaseUntil          DateTime?
+  fencingToken        Int            @default(0)
+  actorId             String?
+  cancelRequested     Boolean        @default(false)
+  errorCode           String?
+  errorMessage        String?
+  requestHash         String?
+  startedAt           DateTime?
+  finishedAt          DateTime?
+  updatedAt           DateTime       @default(now())
+  steps               OperationStep[]
+  remoteActions       RemoteAction[]
+  events              Event[]
+
+  @@unique([workspaceId, idempotencyKey])
+  @@index([state, leaseUntil])
+  @@index([workspaceId, resourceKind, resourceId, state])
+}
+
+model Audit {
+  id          String    @id @default(uuid())
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id])
+  actorId     String
+  action      String
+  targetId    String
+  outcome     String
+  requestId   String
+  createdAt   DateTime  @default(now())
+
+  @@index([workspaceId, createdAt])
+}
+
+model WorkerHeartbeat {
+  id     Int    @id
+  seenAt String
+}
+
+
+model Network {
+  id               String    @id @default(uuid())
+  workspaceId      String
+  workspace        Workspace @relation(fields: [workspaceId], references: [id])
+  name             String
+  type             String    @default("existing")
+  cidr             String
+  allowedEndpoints Json      @default("[]")
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @default(now())
+  servers          Server[]
+
+  @@unique([workspaceId, cidr])
+  @@unique([workspaceId, name])
+}
+
+model SSHConnection {
+  serverId          String   @id
+  server            Server   @relation(fields: [serverId], references: [id])
+  address           String
+  port              Int
+  username          String
+  route             String
+  bastionId         String?
+  publicKey         String
+  secretId          String
+  hostKey           String?
+  hostFingerprint   String?
+  verifiedAt        DateTime?
+  candidatePublicKey String?
+  candidateSecretId String?
+  candidateVerifiedAt DateTime?
+  disabledAt        DateTime?
+  revokedAt         DateTime?
+  updatedAt         DateTime @updatedAt
+}
+
+model HostObservation {
+  id          String @id @default(uuid())
+  serverId    String
+  server      Server @relation(fields: [serverId], references: [id])
+  checkedAt   DateTime
+  expiresAt   DateTime
+  outcome     Json
+
+  @@index([serverId, checkedAt])
+}
+
+model PortReservation {
+  id         String  @id @default(uuid())
+  serverId   String
+  server     Server  @relation(fields: [serverId], references: [id])
+  protocol   String
+  address    String
+  port       Int
+  instanceId String?
+  state      String  @default("reserved")
+
+  @@unique([serverId, protocol, address, port])
+  @@index([serverId, protocol, port])
+}
+
+model SSHDiagnostic {
+  id         String @id @default(uuid())
+  serverId   String
+  server     Server @relation(fields: [serverId], references: [id])
+  kind       String
+  state      String @default("queued")
+  requestId  String
+  queuedAt   DateTime @default(now())
+  finishedAt DateTime?
+  outcome    Json?
+
+  @@index([state, queuedAt])
+  @@index([serverId, queuedAt])
+}
+
+model ServiceInstance {
+  id                 String    @id @default(uuid())
+  workspaceId        String
+  workspace          Workspace @relation(fields: [workspaceId], references: [id])
+  serverId           String
+  server             Server    @relation(fields: [serverId], references: [id])
+  name               String
+  kind               String    @default("stateless")
+  generation         Int       @default(1)
+  status             String    @default("draft")
+  health             String    @default("unknown")
+  desiredSpec        Json
+  desiredSpecHash    String
+  observedGeneration Int?
+  observed           Json?
+  configRevision     Int       @default(1)
+  instanceName       String
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @default(now())
+  volumes            Volume[]
+  volumePurges       ServiceVolumePurge[]
+
+  @@unique([workspaceId, name])
+  @@unique([serverId, instanceName])
+  @@index([workspaceId, status])
+}
+
+model Volume {
+  id                String           @id @default(uuid())
+  workspaceId       String
+  workspace         Workspace        @relation(fields: [workspaceId], references: [id])
+  serverId          String
+  server            Server           @relation(fields: [serverId], references: [id])
+  serviceInstanceId String?
+  serviceInstance   ServiceInstance? @relation(fields: [serviceInstanceId], references: [id])
+  name              String
+  mountPath         String
+  dataPath          String
+  lifecycle         String           @default("retain")
+  createdAt         DateTime         @default(now())
+
+  @@unique([serverId, name])
+}
+
+model ServiceVolumePurge {
+  id                String          @id @default(uuid())
+  workspaceId       String
+  workspace         Workspace       @relation(fields: [workspaceId], references: [id])
+  serviceInstanceId String
+  serviceInstance   ServiceInstance @relation(fields: [serviceInstanceId], references: [id], onDelete: Cascade)
+  status            String          @default("queued")
+  confirmation      String
+  reason            String?
+  volumes           Json
+  requestedBy       String
+  result            Json?
+  error             String?
+  startedAt         DateTime?
+  finishedAt        DateTime?
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+
+  @@index([serviceInstanceId, createdAt])
+  @@index([status, createdAt])
+}
+
+model Plan {
+  id                   String      @id @default(uuid())
+  workspaceId          String
+  workspace            Workspace   @relation(fields: [workspaceId], references: [id])
+  resourceKind         String
+  resourceId           String
+  kind                 String
+  baseGeneration       Int
+  desiredSpec          Json
+  desiredSpecHash      String
+  topologyDiff         Json
+  steps                Json
+  risks                Json
+  blockingChecks       Json
+  requiredConfirmation String
+  status               String      @default("draft")
+  expiresAt            DateTime
+  idempotencyKey       String
+  requestHash          String
+  createdBy            String
+  createdAt            DateTime    @default(now())
+  operations           Operation[]
+
+  @@unique([workspaceId, idempotencyKey])
+}
+
+model OperationStep {
+  id             String     @id @default(uuid())
+  operationId    String
+  operation      Operation  @relation(fields: [operationId], references: [id], onDelete: Cascade)
+  stableKey      String
+  sequence       Int
+  dependsOn      Json
+  action         String
+  safetyClass    String
+  specHash       String
+  attempt        Int        @default(0)
+  remoteActionId String?
+  state          String     @default("pending")
+  lastError      Json?
+  compensationClass String  @default("reversible")
+  startedAt      DateTime?
+  finishedAt     DateTime?
+
+  @@unique([operationId, stableKey])
+  @@index([operationId, sequence])
+}
+
+model RemoteAction {
+  id             String    @id @default(uuid())
+  workspaceId    String
+  serverId       String
+  operationId    String
+  operation      Operation @relation(fields: [operationId], references: [id], onDelete: Cascade)
+  stepId         String
+  actionKind     String
+  generation     Int
+  fencingToken   Int
+  specHash       String
+  requestId      String?
+  state          String    @default("pending")
+  startedAt      DateTime?
+  finishedAt     DateTime?
+  exitStatus     String?
+  evidenceRef    String?
+  result         Json?
+  stderrRedacted String?
+  createdAt      DateTime  @default(now())
+
+  @@index([stepId, createdAt])
+  @@index([operationId])
+}
+
+model ConfigArtifact {
+  id          String   @id @default(uuid())
+  workspaceId String
+  operationId String
+  serviceId   String
+  content     String
+  specHash    String
+  createdAt   DateTime @default(now())
+
+  @@index([operationId])
+}
+
+model Event {
+  id          Int       @id @default(autoincrement())
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id])
+  operationId String?
+  operation   Operation? @relation(fields: [operationId], references: [id], onDelete: Cascade)
+  type        String
+  payload     Json
+  createdAt   DateTime  @default(now())
+
+  @@index([workspaceId, id])
+  @@index([operationId, id])
+}
+
+model OperationLock {
+  id           String   @id @default(uuid())
+  workspaceId  String
+  lockKey      String
+  operationId  String
+  fencingToken Int
+  expiresAt    DateTime
+  createdAt    DateTime @default(now())
+
+  @@unique([workspaceId, lockKey])
+}
+
+model AccessPoint {
+  id                String @id @default(uuid())
+  workspaceId       String
+  workspace         Workspace @relation(fields: [workspaceId], references: [id])
+  clusterId         String
+  cluster           Cluster @relation(fields: [clusterId], references: [id])
+  name              String
+  kind              String
+  target            String
+  generation        Int @default(1)
+  lifecycle         String @default("draft")
+  spec              Json
+  upstreamId        String?
+  upstreamExternalRef String?
+  upstream          AccessPoint? @relation("AccessUpstream", fields: [upstreamId], references: [id])
+  dependents        AccessPoint[] @relation("AccessUpstream")
+  replicas          AccessReplica[]
+  exposures         Exposure[]
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@unique([workspaceId, name])
+  @@index([clusterId])
+  @@index([upstreamId])
+}
+
+model AccessReplica {
+  id                String @id @default(uuid())
+  accessPointId     String
+  accessPoint       AccessPoint @relation(fields: [accessPointId], references: [id])
+  serverId          String
+  server            Server @relation(fields: [serverId], references: [id])
+  address           String
+  port              Int
+  poolPort          Int?
+  healthPort        Int
+  status            String @default("pending")
+  health            String @default("unknown")
+  checkedAt         DateTime?
+  generation        Int @default(1)
+  configRevision    Int?
+  configHash        String?
+  tlsSecretId       String?
+
+  @@unique([accessPointId, serverId])
+  @@index([serverId])
+}
+
+model Exposure {
+  id                String @id @default(uuid())
+  accessPointId     String
+  accessPoint       AccessPoint @relation(fields: [accessPointId], references: [id])
+  kind              String
+  endpoint          String?
+  hostname          String?
+  port              Int?
+  tlsMode           String?
+  config            Json?
+  generation        Int @default(1)
+  status            String @default("draft")
+  verifiedAt        DateTime?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  loadBalancer      LoadBalancer?
+
+  @@index([accessPointId, status])
+}
+
+model Database {
+  id          String   @id @default(uuid())
+  clusterId   String
+  cluster     Cluster  @relation(fields: [clusterId], references: [id], onDelete: Cascade)
+  name        String
+  ownerRole   String   @default("postgres")
+  status      String   @default("ready")
+  createdAt   DateTime @default(now())
+  grants      DatabaseGrant[]
+
+  @@unique([clusterId, name])
+  @@index([clusterId, status])
+}
+
+model ClusterRole {
+  id               String          @id @default(uuid())
+  clusterId        String
+  cluster          Cluster         @relation(fields: [clusterId], references: [id], onDelete: Cascade)
+  username         String
+  status           String          @default("provisioning")
+  secretId         String?
+  pendingSecretId  String?
+  pendingRotatedAt DateTime?
+  lastRotatedAt    DateTime?
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @default(now())
+  grants           DatabaseGrant[]
+
+  @@unique([clusterId, username])
+  @@index([clusterId, status])
+}
+
+model DatabaseGrant {
+  id         String      @id @default(uuid())
+  databaseId String
+  database   Database    @relation(fields: [databaseId], references: [id], onDelete: Cascade)
+  roleId     String
+  role       ClusterRole @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  grants     Json
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @default(now())
+
+  @@unique([databaseId, roleId])
+  @@index([roleId])
+  @@index([databaseId])
+}
+
+model LoadBalancer {
+  id                      String   @id @default(uuid())
+  exposureId              String   @unique
+  exposure                Exposure @relation(fields: [exposureId], references: [id], onDelete: Cascade)
+  mode                    String   @default("manual")
+  modeType                String
+  healthPolicy            Json?
+  backends                Json?
+  externalId              String?
+  providerStatus          String?
+  manualConfirmedOperationId String?
+  manualConfirmedAt       DateTime?
+  deleteProtected         Boolean  @default(true)
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+}
+
+model BackupPolicy {
+  id             String   @id @default(uuid())
+  workspaceId    String
+  workspace      Workspace @relation(fields: [workspaceId], references: [id])
+  clusterId      String?
+  cluster        Cluster? @relation(fields: [clusterId], references: [id], onDelete: SetNull)
+  name           String
+  kind           String
+  schedule       String   @default("manual")
+  timeOfDay      String   @default("02:00")
+  timezone       String   @default("UTC")
+  retentionCount Int      @default(2)
+  destination    String   @default("local")
+  enabled        Boolean  @default(true)
+  lastRunAt      DateTime?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  runs           BackupRun[]
+
+  @@unique([workspaceId, name])
+  @@index([workspaceId, enabled, schedule])
+}
+
+model BackupRun {
+  id           String      @id @default(uuid())
+  workspaceId  String
+  workspace    Workspace   @relation(fields: [workspaceId], references: [id])
+  policyId     String?
+  policy       BackupPolicy? @relation(fields: [policyId], references: [id], onDelete: SetNull)
+  clusterId    String?
+  cluster      Cluster?    @relation(fields: [clusterId], references: [id], onDelete: SetNull)
+  kind         String
+  destination  String      @default("local")
+  status       String      @default("queued")
+  startedAt    DateTime?
+  finishedAt   DateTime?
+  artifactRef  String?
+  checksum     String?
+  sizeBytes    Int?
+  secretId     String?
+  manifest     Json?
+  error        String?
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  restores     RestoreRun[]
+
+  @@index([workspaceId, createdAt])
+  @@index([status, createdAt])
+}
+
+model RestoreRun {
+  id          String    @id @default(uuid())
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id])
+  backupRunId String
+  backupRun   BackupRun @relation(fields: [backupRunId], references: [id], onDelete: Restrict)
+  clusterId   String?
+  cluster     Cluster?  @relation(fields: [clusterId], references: [id], onDelete: SetNull)
+  status      String    @default("queued")
+  targetTime  DateTime?
+  targetRef   String?
+  startedAt   DateTime?
+  finishedAt  DateTime?
+  result      Json?
+  error       String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([workspaceId, createdAt])
+}
+
+model MetricSample {
+  id           Int      @id @default(autoincrement())
+  workspaceId  String
+  workspace    Workspace @relation(fields: [workspaceId], references: [id])
+  resourceKind String
+  resourceId   String
+  metric       String
+  value        Float
+  unit         String
+  capturedAt   DateTime @default(now())
+
+  @@index([workspaceId, capturedAt])
+  @@index([workspaceId, resourceKind, resourceId, metric, capturedAt])
+}
+
+model Alert {
+  id             String    @id @default(uuid())
+  workspaceId    String
+  workspace      Workspace @relation(fields: [workspaceId], references: [id])
+  dedupKey       String
+  resourceKind   String
+  resourceId     String
+  rule           String
+  severity       String
+  status         String    @default("open")
+  message        String
+  evidence       Json?
+  firstSeenAt    DateTime  @default(now())
+  lastSeenAt     DateTime  @default(now())
+  acknowledgedAt DateTime?
+  acknowledgedBy String?
+  snoozedUntil   DateTime?
+  notifiedAt     DateTime?
+  notificationKey String?
+  resolvedAt     DateTime?
+
+  @@unique([workspaceId, dedupKey])
+  @@index([workspaceId, status, lastSeenAt])
+}
+
+model AlertNotificationSettings {
+  id                     String    @id @default(uuid())
+  workspaceId            String    @unique
+  workspace              Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  enabled                Boolean   @default(false)
+  provider               String    @default("smtp")
+  recipients             Json
+  minSeverity            String    @default("warning")
+  fromAddress            String?
+  fromName               String?
+  smtpHost               String?
+  smtpPort               Int       @default(587)
+  smtpSecure             String    @default("starttls")
+  smtpUsername           String?
+  smtpPasswordSecretId   String?
+  smtpTlsVerify          Boolean   @default(true)
+  resendApiKeySecretId   String?
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @updatedAt
+}
+
+model AlertNotification {
+  id          String    @id @default(uuid())
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  alertId     String?
+  kind        String    @default("alert")
+  provider    String
+  status      String
+  error       String?
+  createdAt   DateTime  @default(now())
+
+  @@index([workspaceId, createdAt])
+  @@index([workspaceId, alertId])
+}
+
+model DataTask {
+  id          String    @id @default(uuid())
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id])
+  clusterId   String
+  cluster     Cluster   @relation(fields: [clusterId], references: [id], onDelete: Cascade)
+  kind        String
+  payload     Json?
+  status      String    @default("queued")
+  result      Json?
+  error       String?
+  createdBy   String?
+  startedAt   DateTime?
+  finishedAt  DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([clusterId, createdAt])
+  @@index([status, createdAt])
+}
+
+model RedisAcl {
+  id              String    @id @default(uuid())
+  workspaceId     String
+  workspace       Workspace @relation(fields: [workspaceId], references: [id])
+  clusterId       String
+  cluster         Cluster   @relation(fields: [clusterId], references: [id], onDelete: Cascade)
+  username        String
+  policy          String
+  keyPattern      String
+  secretId        String?
+  status          String    @default("active")
+  lastRotatedAt   DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@unique([clusterId, username])
+  @@index([clusterId, status])
+}
+
+model VolumePurgeRequest {
+  id            String                @id @default(uuid())
+  workspaceId   String
+  workspace     Workspace             @relation(fields: [workspaceId], references: [id])
+  clusterId     String
+  cluster       Cluster               @relation(fields: [clusterId], references: [id], onDelete: Cascade)
+  status        String                @default("pending_approval")
+  confirmation  String
+  reason        String?
+  backupRunId   String
+  volumes       Json
+  requestedBy   String
+  taskId        String?
+  result        Json?
+  expiresAt     DateTime
+  createdAt     DateTime              @default(now())
+  updatedAt     DateTime              @updatedAt
+  approvals     VolumePurgeApproval[]
+
+  @@index([clusterId, createdAt])
+  @@index([status, expiresAt])
+}
+
+model VolumePurgeApproval {
+  id         String             @id @default(uuid())
+  requestId  String
+  request    VolumePurgeRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  userId     String
+  approvedAt DateTime           @default(now())
+
+  @@unique([requestId, userId])
+  @@index([requestId])
+}
+
+model ClusterConfigRevision {
+  id          String   @id @default(uuid())
+  workspaceId String
+  clusterId   String
+  cluster     Cluster  @relation(fields: [clusterId], references: [id], onDelete: Cascade)
+  generation  Int
+  tuning      Json
+  actorId     String
+  createdAt   DateTime @default(now())
+
+  @@index([clusterId, createdAt])
+}

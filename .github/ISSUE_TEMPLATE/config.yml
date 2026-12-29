@@ -1,0 +1,10 @@
+blank_issues_enabled: false
+
+# Replace OWNER/REPO with the actual GitHub repository.
+contact_links:
+  - name: Report a vulnerability
+    url: https://github.com/OWNER/REPO/security/advisories/new
+    about: Do not open a public issue for a security vulnerability. Follow SECURITY.md.
+  - name: Documentation
+    url: https://github.com/OWNER/REPO/tree/main/docs
+    about: Development, deployment, operations and alpha status guides.

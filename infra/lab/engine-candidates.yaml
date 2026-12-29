@@ -1,0 +1,21 @@
+# Images used by the isolated integration lab.
+postgres:
+  version: "18.7"
+  image: docker.io/library/postgres:18.7@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579
+patroni:
+  version: "5.0.0"
+  wheel: patroni-5.0.0-py3-none-any.whl
+  sha256: 89a81cbf50b0d291b4ecbc29146ed4dc0ba45a2ccdc9a849ae2c4a5fb56d5fc9
+  buildBase: postgres
+etcd:
+  version: "3.6.11"
+  image: quay.io/coreos/etcd:v3.6.11@sha256:6ae247c7666ceec554c51ba1f9bc8dd2212f975370dbd65710c9ca0e36ae1fff
+redis:
+  version: "8.4.10"
+  image: docker.io/library/redis:8.4.10@sha256:e27dca3017a2e3f5d4aae584ad19e44657ffcb9ec0d39baabba471ea3946a2e6
+haproxy:
+  version: "3.2.29"
+  image: docker.io/library/haproxy@sha256:b0277d2d1dd31051fc74fe5f81b3ed1c9df10046b43a5ec3cf7eb3ce1e7a7d62
+pgbouncer:
+  version: "1.26.2"
+  image: docker.io/edoburu/pgbouncer:v1.26.2-p0@sha256:001ba8507c02529935f25116d7ca678b95a1112c7b1d8b682f6d986b8c76f28c

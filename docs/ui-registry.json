@@ -1,0 +1,387 @@
+{
+  "version": 1,
+  "components": [
+    {
+      "componentId": "button",
+      "sourceType": "coss",
+      "url": "https://coss.com/ui/docs/components/button",
+      "revision": "30e2d2bc4fdfa71087dd9d14cb309323023e7fd2",
+      "usage": "Sign-in, settings, navigation and sign-out actions",
+      "rationale": "Coss source used with Base UI primitives. Imports are adapted to the workspace.",
+      "checkedAlternatives": ["https://coss.com/ui/particles"],
+      "files": ["packages/ui/src/button.tsx"],
+      "tokens": ["ring", "background", "foreground", "primary"]
+    },
+    {
+      "componentId": "input",
+      "sourceType": "coss",
+      "url": "https://coss.com/ui/docs/components/input",
+      "revision": "30e2d2bc4fdfa71087dd9d14cb309323023e7fd2",
+      "usage": "Sign-in credentials and workspace name",
+      "rationale": "Coss source used with Base UI primitives. Imports are adapted to the workspace.",
+      "checkedAlternatives": ["https://coss.com/ui/particles"],
+      "files": ["packages/ui/src/input.tsx"],
+      "tokens": ["input", "ring", "foreground", "primary"]
+    },
+    {
+      "componentId": "card",
+      "sourceType": "coss",
+      "url": "https://coss.com/ui/docs/components/card",
+      "revision": "30e2d2bc4fdfa71087dd9d14cb309323023e7fd2",
+      "usage": "Sign-in form and workspace counters",
+      "rationale": "Coss source used with Base UI primitives. Imports are adapted to the workspace.",
+      "checkedAlternatives": ["https://coss.com/ui/particles"],
+      "files": ["packages/ui/src/card.tsx"],
+      "tokens": ["card", "card-foreground", "primary", "ring"]
+    },
+    {
+      "componentId": "spinner",
+      "sourceType": "coss",
+      "url": "https://coss.com/ui/docs/components/spinner",
+      "revision": "30e2d2bc4fdfa71087dd9d14cb309323023e7fd2",
+      "usage": "Button loading state during a mutation",
+      "rationale": "Coss source used with Base UI primitives. Imports are adapted to the workspace.",
+      "checkedAlternatives": ["https://coss.com/ui/particles"],
+      "files": ["packages/ui/src/spinner.tsx"],
+      "tokens": ["foreground"]
+    },
+    {
+      "componentId": "drawer",
+      "sourceType": "coss",
+      "url": "https://coss.com/ui/docs/components/drawer",
+      "revision": "30e2d2bc4fdfa71087dd9d14cb309323023e7fd2",
+      "usage": "Collapsible navigation and focus return on mobile",
+      "rationale": "Coss source used with Base UI primitives. Imports are adapted to the workspace.",
+      "checkedAlternatives": ["https://coss.com/ui/particles"],
+      "files": ["packages/ui/src/drawer.tsx"],
+      "tokens": ["popover", "popover-foreground", "border"]
+    },
+    {
+      "componentId": "scroll-area",
+      "sourceType": "coss",
+      "url": "https://coss.com/ui/docs/components/scroll-area",
+      "revision": "30e2d2bc4fdfa71087dd9d14cb309323023e7fd2",
+      "usage": "Scrollable content of the mobile panel",
+      "rationale": "Coss source used with Base UI primitives. Imports are adapted to the workspace.",
+      "checkedAlternatives": ["https://coss.com/ui/particles"],
+      "files": ["packages/ui/src/scroll-area.tsx"],
+      "tokens": ["muted-foreground"]
+    },
+    {
+      "componentId": "select",
+      "sourceType": "coss",
+      "url": "https://coss.com/ui/docs/components/select",
+      "revision": "30e2d2bc4fdfa71087dd9d14cb309323023e7fd2",
+      "usage": "SSH connection path and bastion selection",
+      "rationale": "The Coss component and its Base UI portal cover the wizard’s closed selections. Placeholder adjusted to the foreground/72 token for AA contrast in dark theme (already present in the Control Plane registry).",
+      "checkedAlternatives": ["https://coss.com/ui/particles"],
+      "files": ["packages/ui/src/select.tsx"],
+      "tokens": ["input", "popover", "ring", "primary"]
+    },
+    {
+      "componentId": "sidebar",
+      "sourceType": "coss",
+      "url": "https://coss.com/ui/r/sidebar.json",
+      "revision": "30e2d2bc4fdfa71087dd9d14cb309323023e7fd2",
+      "usage": "Application shell: grouped side navigation, collapsible to icons, mobile sheet and account footer",
+      "rationale": "Official Coss source (registry /ui/r/sidebar.json, absent from the component docs) with imports adapted to the workspace, navigation labels localized through the message catalogs and mobile threshold aligned with the theme’s md breakpoint (768 px).",
+      "checkedAlternatives": ["https://coss.com/ui/particles"],
+      "files": [
+        "packages/ui/src/sidebar.tsx",
+        "packages/ui/src/use-media-query.tsx"
+      ],
+      "tokens": [
+        "sidebar",
+        "sidebar-foreground",
+        "sidebar-accent",
+        "sidebar-accent-foreground",
+        "sidebar-border",
+        "sidebar-ring",
+        "popover",
+        "muted-foreground",
+        "background",
+        "border",
+        "foreground",
+        "primary",
+        "ring"
+      ]
+    },
+    {
+      "componentId": "sheet",
+      "sourceType": "coss",
+      "url": "https://coss.com/ui/docs/components/sheet",
+      "revision": "30e2d2bc4fdfa71087dd9d14cb309323023e7fd2",
+      "usage": "Mobile navigation panel driven by the sidebar, trapped focus and Escape to close",
+      "rationale": "Official Coss sidebar dependency for the mobile drawer; imports adapted and localized close label.",
+      "checkedAlternatives": ["https://coss.com/ui/particles"],
+      "files": ["packages/ui/src/sheet.tsx"],
+      "tokens": [
+        "popover",
+        "popover-foreground",
+        "border",
+        "background",
+        "foreground",
+        "muted-foreground"
+      ]
+    },
+    {
+      "componentId": "tooltip",
+      "sourceType": "coss",
+      "url": "https://coss.com/ui/docs/components/tooltip",
+      "revision": "30e2d2bc4fdfa71087dd9d14cb309323023e7fd2",
+      "usage": "Tooltips for navigation collapsed to icons",
+      "rationale": "Official Coss Base UI component used by the collapsed sidebar; imports adapted to the workspace.",
+      "checkedAlternatives": ["https://coss.com/ui/particles"],
+      "files": ["packages/ui/src/tooltip.tsx"],
+      "tokens": ["popover", "popover-foreground", "border", "foreground"]
+    },
+    {
+      "componentId": "separator",
+      "sourceType": "coss",
+      "url": "https://coss.com/ui/docs/components/separator",
+      "revision": "30e2d2bc4fdfa71087dd9d14cb309323023e7fd2",
+      "usage": "Semantic sidebar separators",
+      "rationale": "Official Coss Base UI component required by the sidebar; imports adapted to the workspace.",
+      "checkedAlternatives": ["https://coss.com/ui/particles"],
+      "files": ["packages/ui/src/separator.tsx"],
+      "tokens": ["border"]
+    },
+    {
+      "componentId": "skeleton",
+      "sourceType": "coss",
+      "url": "https://coss.com/ui/docs/components/skeleton",
+      "revision": "30e2d2bc4fdfa71087dd9d14cb309323023e7fd2",
+      "usage": "Loading states for the overview and sidebar menus",
+      "rationale": "Official Coss component required by the sidebar and used by loading.tsx; imports adapted to the workspace.",
+      "checkedAlternatives": ["https://coss.com/ui/particles"],
+      "files": ["packages/ui/src/skeleton.tsx"],
+      "tokens": ["muted", "foreground"]
+    },
+    {
+      "componentId": "breadcrumb",
+      "sourceType": "coss",
+      "url": "https://coss.com/ui/docs/components/breadcrumb",
+      "revision": "30e2d2bc4fdfa71087dd9d14cb309323023e7fd2",
+      "usage": "Breadcrumb for the workspace and current page in the header",
+      "rationale": "Official Coss Base UI component rendered with Next.js Link; imports adapted to the workspace and localized navigation label.",
+      "checkedAlternatives": ["https://coss.com/ui/particles"],
+      "files": ["packages/ui/src/breadcrumb.tsx"],
+      "tokens": ["muted-foreground", "foreground"]
+    },
+    {
+      "componentId": "table",
+      "sourceType": "coss",
+      "url": "https://coss.com/ui/docs/components/table",
+      "revision": "30e2d2bc4fdfa71087dd9d14cb309323023e7fd2",
+      "usage": "Dense tables for the overview and user list",
+      "rationale": "Official Coss component with horizontally scrollable container; imports adapted to the workspace.",
+      "checkedAlternatives": ["https://coss.com/ui/particles"],
+      "files": ["packages/ui/src/table.tsx"],
+      "tokens": [
+        "border",
+        "background",
+        "card",
+        "muted-foreground",
+        "foreground"
+      ]
+    },
+    {
+      "componentId": "badge",
+      "sourceType": "coss",
+      "url": "https://coss.com/ui/docs/components/badge",
+      "revision": "30e2d2bc4fdfa71087dd9d14cb309323023e7fd2",
+      "usage": "Health, alert, lifecycle and role states",
+      "rationale": "Official Coss component with semantic variants; imports adapted to the workspace, no arbitrary palette. Component kept for labels; states use StatusDot/StatusBadge in business composition.",
+      "checkedAlternatives": ["https://coss.com/ui/particles"],
+      "files": ["packages/ui/src/badge.tsx"],
+      "tokens": [
+        "primary",
+        "primary-foreground",
+        "destructive",
+        "destructive-foreground",
+        "info",
+        "info-foreground",
+        "success",
+        "success-foreground",
+        "warning",
+        "warning-foreground",
+        "background",
+        "border",
+        "input",
+        "secondary",
+        "secondary-foreground",
+        "ring"
+      ]
+    },
+    {
+      "componentId": "empty",
+      "sourceType": "coss",
+      "url": "https://coss.com/ui/docs/components/empty",
+      "revision": "30e2d2bc4fdfa71087dd9d14cb309323023e7fd2",
+      "usage": "Empty state of the overview with useful actions",
+      "rationale": "Official Coss component; imports adapted to the workspace, composition with Button/Link allowed.",
+      "checkedAlternatives": ["https://coss.com/ui/particles"],
+      "files": ["packages/ui/src/empty.tsx"],
+      "tokens": ["card", "foreground", "muted-foreground", "border", "primary"]
+    },
+    {
+      "componentId": "alert",
+      "sourceType": "coss",
+      "url": "https://coss.com/ui/docs/components/alert",
+      "revision": "30e2d2bc4fdfa71087dd9d14cb309323023e7fd2",
+      "usage": "Error, warning, information and success callouts in business screens and monitoring",
+      "rationale": "Official Coss component with semantic variants; imports adapted to the workspace, description text contrast strengthened on foreground/80 and overridable role for persistent warnings (role=note).",
+      "checkedAlternatives": ["https://coss.com/ui/particles"],
+      "files": ["packages/ui/src/alert.tsx"],
+      "tokens": [
+        "card-foreground",
+        "muted-foreground",
+        "foreground",
+        "destructive",
+        "info",
+        "success",
+        "warning",
+        "border"
+      ]
+    },
+    {
+      "componentId": "field",
+      "sourceType": "custom",
+      "revision": "30e2d2bc4fdfa71087dd9d14cb309323023e7fd2 + UI iteration 2026-12-26",
+      "usage": "Label, required asterisk, help hint (Coss Tooltip) and description below form fields.",
+      "rationale": "Business composition of Coss Input, Tooltip primitives and the associated native label; no competing validation or primitive. Coss Field exists, but the local composition adds the side hint and required marker specific to Pontria forms.",
+      "checkedAlternatives": [
+        "https://coss.com/ui/docs/components/field",
+        "https://coss.com/ui/particles",
+        "https://ui.shadcn.com/docs/components/field"
+      ],
+      "files": ["apps/web/app/app/field.tsx"],
+      "tokens": ["primary", "foreground", "muted-foreground", "ring", "popover"]
+    },
+    {
+      "componentId": "section",
+      "sourceType": "custom",
+      "revision": "30e2d2bc4fdfa71087dd9d14cb309323023e7fd2 + UI iteration 2026-12-26",
+      "usage": "Page section with underlined title, status, right-aligned actions and bordered body.",
+      "rationale": "Business composition of Coss Card; no competing component style. Groups title, status, actions and body using Coss tokens.",
+      "checkedAlternatives": [
+        "https://coss.com/ui/docs/components/card",
+        "https://coss.com/ui/particles",
+        "https://ui.shadcn.com/docs/components/card"
+      ],
+      "files": ["apps/web/app/app/section.tsx"],
+      "tokens": ["card", "border", "foreground"]
+    },
+    {
+      "componentId": "copy-button",
+      "sourceType": "custom",
+      "revision": "30e2d2bc4fdfa71087dd9d14cb309323023e7fd2 + servers iteration 2026-12-26",
+      "usage": "One-click copy of SSH public keys, host fingerprints and copyable technical values.",
+      "rationale": "Business composition inspired by the Coss useCopyToClipboard hook and the Copy Button particle (Button + Tooltip + confirmation icons), with no new dependency: the workspace does not yet export the Coss hook and adds a temporary selection fallback and an aria-live announcement for browsers without Clipboard access.",
+      "checkedAlternatives": [
+        "https://coss.com/ui/docs/hooks/use-copy-to-clipboard",
+        "https://coss.com/ui/docs/components/input-group",
+        "https://coss.com/ui/particles",
+        "https://ui.shadcn.com/docs/components/button"
+      ],
+      "files": ["apps/web/app/app/copy-button.tsx"],
+      "tokens": ["foreground", "muted", "border", "success-foreground"]
+    },
+    {
+      "componentId": "server-usage",
+      "sourceType": "custom",
+      "revision": "30e2d2bc4fdfa71087dd9d14cb309323023e7fd2 + server usage 2026-12-27",
+      "usage": "CPU, memory and network usage cards read live on the server detail page.",
+      "rationale": "Coss offers neither charts nor sparklines. Cards and loading reuse the already pinned Card and Skeleton. Curves are local SVGs to avoid Recharts. Particles and the shadcn chart were consulted.",
+      "checkedAlternatives": [
+        "https://coss.com/ui/docs/components/card",
+        "https://coss.com/ui/docs/components/meter",
+        "https://coss.com/ui/particles",
+        "https://ui.shadcn.com/docs/components/chart"
+      ],
+      "files": ["apps/web/app/app/servers/server-usage.tsx"],
+      "tokens": [
+        "card",
+        "muted-foreground",
+        "chart-1",
+        "chart-2",
+        "chart-3",
+        "chart-4",
+        "destructive"
+      ]
+    },
+    {
+      "componentId": "popover",
+      "sourceType": "coss",
+      "url": "https://coss.com/ui/docs/components/popover",
+      "revision": "30e2d2bc4fdfa71087dd9d14cb309323023e7fd2",
+      "usage": "Deploy button menu in Deployments: choose From a template or Custom",
+      "rationale": "Official Coss source of the Base UI popover used for the deployment choice menu, with imports adapted to the workspace and Base UI focus guards hidden to avoid focusable aria-hidden elements reported by axe.",
+      "checkedAlternatives": [
+        "https://coss.com/ui/particles",
+        "https://ui.shadcn.com/docs/components/popover"
+      ],
+      "files": ["packages/ui/src/popover.tsx"],
+      "tokens": [
+        "popover",
+        "popover-foreground",
+        "border",
+        "foreground",
+        "muted-foreground",
+        "accent",
+        "ring"
+      ]
+    },
+    {
+      "componentId": "overview-refresh",
+      "sourceType": "custom",
+      "revision": "30e2d2bc4fdfa71087dd9d14cb309323023e7fd2 + overview 2026-12-28",
+      "usage": "Refresh button and last-updated timestamp of the overview.",
+      "rationale": "Business composition of the Coss Button and the already pinned RefreshCw icon, with router.refresh and useTransition. No competing primitive, no ad hoc styling, no added dependency; the button remains focusable and keyboard-operable.",
+      "checkedAlternatives": [
+        "https://coss.com/ui/docs/components/button",
+        "https://coss.com/ui/particles",
+        "https://ui.shadcn.com/docs/components/button"
+      ],
+      "files": ["apps/web/app/app/overview-refresh.tsx"],
+      "tokens": ["muted-foreground", "border", "popover", "foreground", "ring"]
+    },
+    {
+      "componentId": "stat-band",
+      "sourceType": "custom",
+      "revision": "2026-12-28",
+      "usage": "Numeric summary bands (Overview, Backups, Monitoring, Users)",
+      "rationale": "Coss business composition (Card + bg-card cells separated by gap-px) with semantic tones and accessible links; no competing primitive or added dependency.",
+      "checkedAlternatives": [
+        "https://coss.com/ui/particles",
+        "https://coss.com/ui/docs/components/card",
+        "https://ui.shadcn.com/docs/components/card"
+      ],
+      "files": ["apps/web/app/app/stat-band.tsx"],
+      "tokens": [
+        "card",
+        "border",
+        "foreground",
+        "muted-foreground",
+        "success",
+        "warning",
+        "destructive",
+        "brand"
+      ]
+    },
+    {
+      "componentId": "password-input",
+      "sourceType": "custom",
+      "revision": "2026-12-28",
+      "usage": "Password and secret fields with show/hide toggle",
+      "rationale": "Composition of the Coss Input and Button primitives with already pinned Eye/EyeOff icons; “Show input” / “Hide input” labels to avoid colliding with field labels.",
+      "checkedAlternatives": [
+        "https://coss.com/ui/docs/components/input",
+        "https://coss.com/ui/particles",
+        "https://ui.shadcn.com/docs/components/input"
+      ],
+      "files": ["apps/web/app/app/password-input.tsx"],
+      "tokens": ["input", "ring", "foreground", "muted-foreground"]
+    }
+  ]
+}

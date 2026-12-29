@@ -1,0 +1,21 @@
+apiVersion: ha-manager.example/v1
+kind: RedisClusterList
+items:
+  - metadata: { id: lab-redis }
+    spec:
+      networkRef: lab-net
+      versionRef: catalog:redis-lab
+      failover:
+        { engine: sentinel, enabled: true, quorum: 2, masterSet: lab-jobs }
+      initialPrimaryHint: node-one
+      members:
+        - { serverRef: node-one, dataPort: 6383, sentinelPort: 26383 }
+        - { serverRef: node-two, dataPort: 6383, sentinelPort: 26383 }
+        - { serverRef: node-three, dataPort: 6383, sentinelPort: 26383 }
+      persistence: { aof: true, appendfsync: everysec, rdb: false }
+      writeSafety: { minReplicasToWrite: 1, minReplicasMaxLagSeconds: 5 }
+      resources: { maxmemoryMiB: 256, containerMemoryMiB: 384 }
+      evictionPolicy: volatile-lru
+      tls: { enabled: true, caRef: "secret:lab-redis-ca" }
+      clientAclRef: "secret:lab-redis-client"
+      backupPolicyRef: backup:lab-redis

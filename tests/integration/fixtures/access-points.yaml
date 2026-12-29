@@ -1,0 +1,27 @@
+apiVersion: ha-manager.example/v1
+kind: AccessPointList
+items:
+  - metadata: { id: lab-write }
+    spec:
+      kind: haproxy
+      clusterRef: lab-postgres
+      target: write
+      placement:
+        - { serverRef: edge-one, bindPort: 25432, healthPort: 28001 }
+      healthPolicy: { kind: patroni-primary, requireFunctionalHealth: true }
+      warning: single-proxy-SPOF
+  - metadata: { id: lab-pool }
+    spec:
+      kind: pgbouncer
+      clusterRef: lab-postgres
+      target: write
+      placement:
+        - { serverRef: edge-one, bindPort: 16432, healthPort: 28002 }
+      upstreamRef: lab-write
+      upstreamStrategy: per-host-haproxy:lab-write
+      poolMode: session
+      poolSettings: { maxClientConn: 40, defaultPoolSize: 4 }
+  - metadata: { id: lab-sentinel }
+    spec: { kind: sentinel_native, clusterRef: lab-redis, target: sentinel }
+  - metadata: { id: lab-admin }
+    spec: { kind: direct_admin, clusterRef: lab-postgres, target: admin }

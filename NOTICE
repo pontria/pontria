@@ -1,0 +1,8 @@
+Pontria
+Copyright 2026 Pontria contributors
+
+This product includes software developed by coss.com and Origin UI
+(Coss UI, licensed under the MIT License; see packages/ui/LICENSE.coss).
+
+Other third-party dependencies and container images retain their respective
+licenses. See docs/dependencies.md for details.

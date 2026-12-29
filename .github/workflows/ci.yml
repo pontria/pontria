@@ -1,0 +1,130 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version-file: .nvmrc
+      - name: Scan source for secrets
+        run: |
+          mkdir -p artifacts
+          docker run --rm --network none -v "$PWD:/repo:ro" \
+            zricethezav/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f \
+            dir --redact --no-banner /repo 2>&1 | tee artifacts/gitleaks.log
+      - name: Install locked dependencies
+        run: |
+          npm install --global pnpm@12.29.0
+          pnpm install --frozen-lockfile --network-concurrency=4 --child-concurrency=1 2>&1 | tee artifacts/install.log
+          pnpm audit --audit-level high 2>&1 | tee artifacts/audit.log
+      - name: Static checks, tests and build
+        run: |
+          pnpm db:generate 2>&1 | tee artifacts/prisma-generate.log
+          for task in lint typecheck check:contracts check:ui-registry test test:integration build; do
+            pnpm "$task" 2>&1 | tee "artifacts/${task//:/-}.log"
+          done
+      - name: Browser smoke test
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm test:e2e 2>&1 | tee artifacts/playwright.log
+      - name: Verify administrator persistence in Docker
+        env:
+          HA_AUTH_BROWSER: "1"
+          HA_AUTH_IMAGE: ha-manager:dev-ssh
+        run: |
+          docker build -f infra/control-plane/Dockerfile -t ha-manager:dev-ssh .
+          pnpm test:docker:auth 2>&1 | tee artifacts/auth-docker.log
+      - name: Verify SSH and SFTP on three Linux targets
+        env:
+          HA_SSH_BROWSER: "1"
+        run: |
+          docker build -t ha-manager:ssh-lab infra/lab/ssh
+          pnpm test:docker:ssh 2>&1 | tee artifacts/ssh-docker.log
+      - name: Verify orchestration on a disposable Docker host
+        env:
+          HA_DEPLOY_BROWSER: "1"
+        run: |
+          docker build -f infra/control-plane/Dockerfile -t ha-manager:dev-deploy .
+          docker build -t ha-manager:orchestration-lab infra/lab/orchestration
+          docker build -f infra/lab/orchestration/stateless.Dockerfile -t ha-manager-lab-stateless:1 infra/lab/orchestration
+          pnpm test:docker:deploy 2>&1 | tee artifacts/deploy-docker.log
+      - name: Verify PostgreSQL HA on three disposable hosts
+        env:
+          HA_POSTGRES_BROWSER: "1"
+        run: |
+          docker build -f infra/control-plane/Dockerfile -t ha-manager:dev-postgres .
+          docker build -f infra/lab/postgres/patroni/Dockerfile -t ha-manager:lab-patroni infra/lab/postgres/patroni
+          docker pull quay.io/coreos/etcd@sha256:6ae247c7666ceec554c51ba1f9bc8dd2212f975370dbd65710c9ca0e36ae1fff
+          pnpm test:docker:postgres 2>&1 | tee artifacts/postgres-docker.log
+      - name: Verify Redis Sentinel with PostgreSQL coexistence
+        env:
+          HA_REDIS_BROWSER: "1"
+          HA_ACCESS_NATIVE: "1"
+        run: |
+          docker build -f infra/control-plane/Dockerfile -t ha-manager:dev-redis .
+          docker build -f infra/lab/postgres/patroni/Dockerfile -t ha-manager:lab-patroni infra/lab/postgres/patroni
+          docker pull quay.io/coreos/etcd@sha256:6ae247c7666ceec554c51ba1f9bc8dd2212f975370dbd65710c9ca0e36ae1fff
+          docker pull redis:8.4.10@sha256:e27dca3017a2e3f5d4aae584ad19e44657ffcb9ec0d39baabba471ea3946a2e6
+          pnpm test:docker:redis 2>&1 | tee artifacts/redis-docker.log
+      - name: Verify PostgreSQL access on four disposable hosts
+        env:
+          HA_ACCESS_IMAGE: ha-manager:dev-redis
+          HA_ACCESS_BROWSER: "1"
+        run: pnpm test:docker:access 2>&1 | tee artifacts/access-docker.log
+      - name: Shell and Dockerfile checks
+        run: |
+          bash -n infra/lab/test-ssh.sh
+          bash -n infra/lab/ssh-scenario.sh
+          bash -n infra/control-plane/entrypoint.sh
+          bash -n infra/lab/orchestration/host.sh
+          docker run --rm --network none -v "$PWD/infra:/infra:ro" \
+            koalaman/shellcheck:v0.11.0@sha256:61862eba1fcf09a484ebcc6feea46f1782532571a34ed51fedf90dd25f925a8d \
+            /infra/lab/test-ssh.sh /infra/lab/ssh-scenario.sh /infra/control-plane/entrypoint.sh /infra/lab/orchestration/host.sh
+          docker run --rm --network none -i \
+            hadolint/hadolint:v2.14.0@sha256:27086352fd5e1907ea2b934eb1023f217c5ae087992eb59fde121dce9c9ff21e \
+            < infra/lab/Dockerfile.ssh
+          docker run --rm --network none -i \
+            hadolint/hadolint:v2.14.0@sha256:27086352fd5e1907ea2b934eb1023f217c5ae087992eb59fde121dce9c9ff21e \
+            < infra/control-plane/Dockerfile
+          docker run --rm --network none -i \
+            hadolint/hadolint:v2.14.0@sha256:27086352fd5e1907ea2b934eb1023f217c5ae087992eb59fde121dce9c9ff21e \
+            < infra/lab/orchestration/Dockerfile
+          docker run --rm --network none -i \
+            hadolint/hadolint:v2.14.0@sha256:27086352fd5e1907ea2b934eb1023f217c5ae087992eb59fde121dce9c9ff21e \
+            < infra/lab/orchestration/stateless.Dockerfile
+          docker run --rm --network none -i \
+            hadolint/hadolint:v2.14.0@sha256:27086352fd5e1907ea2b934eb1023f217c5ae087992eb59fde121dce9c9ff21e \
+            < infra/lab/postgres/patroni/Dockerfile
+      - name: SSH and SFTP smoke test
+        run: pnpm test:ssh 2>&1 | tee artifacts/ssh.log
+      - name: Scan the lab image
+        run: |
+          docker image save ha-manager-ssh-lab:local --output "$RUNNER_TEMP/ha-ssh-lab.tar"
+          docker run --rm -v "$RUNNER_TEMP/ha-ssh-lab.tar:/image.tar:ro" \
+            aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
+            image --no-progress --input /image.tar --scanners vuln --ignore-unfixed --severity HIGH,CRITICAL --exit-code 1 \
+            2>&1 | tee artifacts/trivy.log
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        if: always()
+        with:
+          name: quality-artifacts
+          path: |
+            artifacts/
+            test-results/

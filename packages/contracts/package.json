@@ -1,0 +1,19 @@
+{
+  "name": "@ha-manager/contracts",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit --emitDeclarationOnly false"
+  },
+  "dependencies": {
+    "@hono/zod-openapi": "1.7.0",
+    "hono": "4.13.28",
+    "zod": "4.6.7",
+    "openapi-fetch": "0.17.0"
+  },
+  "license": "Apache-2.0"
+}

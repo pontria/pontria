@@ -1,0 +1,66 @@
+apiVersion: ha-manager.example/v1
+kind: PostgreSQLCluster
+metadata: { id: lab-postgres, name: Lab PostgreSQL }
+spec:
+  lifecycle: managed
+  versionRef: catalog:postgres-lab
+  networkRef: lab-net
+  failover: { engine: patroni, enabled: true }
+  replication:
+    {
+      mode: synchronous,
+      synchronousNodeCount: 1,
+      strict: true,
+      maximumLagOnFailoverBytes: 4096,
+      checkTimeline: true,
+    }
+  fencing: { watchdogMode: required }
+  members:
+    - {
+        serverRef: node-one,
+        memberName: pg-one,
+        pgPort: 5432,
+        patroniPort: 8008,
+      }
+    - {
+        serverRef: node-two,
+        memberName: pg-two,
+        pgPort: 5432,
+        patroniPort: 8008,
+      }
+    - {
+        serverRef: node-three,
+        memberName: pg-three,
+        pgPort: 5432,
+        patroniPort: 8008,
+      }
+  consensus:
+    engine: etcd
+    members:
+      - {
+          serverRef: node-one,
+          name: etcd-one,
+          clientPort: 2379,
+          peerPort: 2380,
+        }
+      - {
+          serverRef: node-two,
+          name: etcd-two,
+          clientPort: 2379,
+          peerPort: 2380,
+        }
+      - {
+          serverRef: node-three,
+          name: etcd-three,
+          clientPort: 2379,
+          peerPort: 2380,
+        }
+  tls: { enabled: true, caRef: "secret:lab-pg-ca" }
+  resourcesPerMember: { memoryLimitMiB: 2048, cpuLimit: 2, diskGiB: 32 }
+  databases:
+    - {
+        name: lab_jobs,
+        ownerRole: lab_jobs_owner,
+        secretRef: "secret:lab-jobs-role",
+      }
+  backupPolicyRef: backup:lab-pg

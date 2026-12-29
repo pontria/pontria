@@ -1,0 +1,24 @@
+apiVersion: ha-manager.example/v1
+kind: ExposureList
+items:
+  - metadata: { id: lab-tcp }
+    spec:
+      accessPointRef: lab-write
+      type: tcp_lb
+      management: manual
+      hostname: db.example.invalid
+      port: 25432
+      health: { kind: http-functional, path: /ready, intervalSeconds: 10 }
+      tls: passthrough
+      verification: required
+  - metadata: { id: lab-dns }
+    spec:
+      accessPointRef: lab-write
+      type: dns_lb
+      management: manual
+      hostname: db-dns.example.invalid
+      port: 25432
+      health: { kind: http-functional, path: /ready, intervalSeconds: 10 }
+      tls: passthrough
+      warnings: ["DNS cache affects client reconnect"]
+      verification: required

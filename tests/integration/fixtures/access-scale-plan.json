@@ -1,0 +1,21 @@
+{
+  "kind": "access.scale",
+  "resourceId": "lab-pool",
+  "baseGeneration": 2,
+  "desired": { "placement": ["edge-one", "node-two"] },
+  "preview": {
+    "add": ["pgbouncer:node-two"],
+    "removeAfterDrain": [],
+    "unchangedDataMembers": ["pg-one", "pg-two", "pg-three"],
+    "risks": [],
+    "steps": [
+      { "id": "check", "kind": "preflight", "dependsOn": [] },
+      {
+        "id": "add-replica",
+        "kind": "service.apply",
+        "target": "pgbouncer:node-two",
+        "dependsOn": ["check"]
+      }
+    ]
+  }
+}

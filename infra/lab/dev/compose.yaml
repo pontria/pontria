@@ -1,0 +1,86 @@
+name: pontria-lab
+
+x-vps: &vps
+  build:
+    context: .
+    dockerfile: Dockerfile
+  image: ha-manager:ssh-lab-dev
+  privileged: true
+  restart: unless-stopped
+  stop_grace_period: 20s
+  environment:
+    LAB_SSH_PORT: "22"
+
+services:
+  vps-1:
+    <<: *vps
+    hostname: vps-1
+    container_name: pontria-lab-vps-1
+    volumes:
+      - vps-1-docker:/var/lib/docker
+      - vps-1-state:/var/lib/ha-lab
+    networks:
+      lab:
+        ipv4_address: 10.40.0.11
+
+  vps-2:
+    <<: *vps
+    hostname: vps-2
+    container_name: pontria-lab-vps-2
+    volumes:
+      - vps-2-docker:/var/lib/docker
+      - vps-2-state:/var/lib/ha-lab
+    networks:
+      lab:
+        ipv4_address: 10.40.0.12
+
+  vps-3:
+    <<: *vps
+    hostname: vps-3
+    container_name: pontria-lab-vps-3
+    volumes:
+      - vps-3-docker:/var/lib/docker
+      - vps-3-state:/var/lib/ha-lab
+    networks:
+      lab:
+        ipv4_address: 10.40.0.13
+
+  panel:
+    image: ${HA_LAB_PANEL_IMAGE:-pontria:local}
+    container_name: pontria-lab-panel
+    restart: unless-stopped
+    depends_on:
+      - vps-1
+      - vps-2
+      - vps-3
+    ports:
+      - "127.0.0.1:31574:3000"
+    environment:
+      BETTER_AUTH_URL: http://127.0.0.1:31574
+      BETTER_AUTH_SECRET: ${HA_LAB_AUTH_SECRET:?HA_LAB_AUTH_SECRET is required}
+      HA_MASTER_KEY: ${HA_LAB_MASTER_KEY:?HA_LAB_MASTER_KEY is required}
+      HA_BOOTSTRAP_TOKEN: ${HA_LAB_BOOTSTRAP_TOKEN:?HA_LAB_BOOTSTRAP_TOKEN is required}
+      DATABASE_URL: file:/data/ha-manager.sqlite
+      NEXT_TELEMETRY_DISABLED: "1"
+    volumes:
+      - panel-data:/data
+    networks:
+      lab:
+        ipv4_address: 10.40.0.10
+
+networks:
+  lab:
+    name: pontria-lab-net
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.40.0.0/24
+
+volumes:
+  vps-1-docker:
+  vps-1-state:
+  vps-2-docker:
+  vps-2-state:
+  vps-3-docker:
+  vps-3-state:
+  panel-data:

@@ -1,0 +1,35 @@
+apiVersion: ha-manager.example/v1
+kind: Inventory
+metadata: { name: isolated-lab }
+spec:
+  networks:
+    - { id: lab-net, type: existing, cidrs: ["192.0.2.0/24"] }
+  servers:
+    - {
+        id: node-one,
+        privateAddress: 192.0.2.11,
+        networkRef: lab-net,
+        failureDomain: rack-one,
+        resourceHints: { vcpus: 4, memoryMiB: 8192, diskGiB: 64 },
+      }
+    - {
+        id: node-two,
+        privateAddress: 192.0.2.12,
+        networkRef: lab-net,
+        failureDomain: rack-two,
+        resourceHints: { vcpus: 4, memoryMiB: 8192, diskGiB: 64 },
+      }
+    - {
+        id: node-three,
+        privateAddress: 192.0.2.13,
+        networkRef: lab-net,
+        failureDomain: rack-three,
+        resourceHints: { vcpus: 4, memoryMiB: 8192, diskGiB: 64 },
+      }
+    - {
+        id: edge-one,
+        privateAddress: 192.0.2.21,
+        networkRef: lab-net,
+        failureDomain: rack-one,
+        resourceHints: { vcpus: 2, memoryMiB: 2048, diskGiB: 16 },
+      }

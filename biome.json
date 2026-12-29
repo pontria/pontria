@@ -1,0 +1,26 @@
+{
+  "files": {
+    "includes": [
+      "**",
+      "!**/node_modules",
+      "!**/.next",
+      "!**/.turbo",
+      "!**/dist",
+      "!**/playwright-report",
+      "!**/test-results",
+      "!**/generated",
+      "!packages/ui/src",
+      "!artifacts",
+      "!**/.data"
+    ]
+  },
+  "formatter": {
+    "indentStyle": "space"
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "@ha-manager/ui",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./globals.css": "./src/globals.css",
+    "./*": "./src/*.tsx"
+  },
+  "dependencies": {
+    "@base-ui/react": "1.10.0",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "tailwind-merge": "3.6.0",
+    "react": "19.3.1",
+    "lucide-react": "0.577.0",
+    "tailwindcss": "4.3.5"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0"
+  },
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,12 @@
+FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
+
+# Debian security updates are resolved at lab-image build time. The test prints
+# the installed OpenSSH package versions in its evidence.
+# hadolint ignore=DL3008,DL3002
+RUN apt-get update \
+    && apt-get upgrade -y \
+    && apt-get install -y --no-install-recommends openssh-client openssh-server \
+    && rm -rf /var/lib/apt/lists/* /etc/ssh/ssh_host_*
+
+COPY --chmod=755 ssh-scenario.sh /usr/local/bin/ssh-scenario
+ENTRYPOINT ["/usr/local/bin/ssh-scenario"]

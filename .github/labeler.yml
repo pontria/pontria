@@ -1,0 +1,64 @@
+area:web:
+  - changed-files:
+      - any-glob-to-any-file:
+          - apps/web/**
+
+area:worker:
+  - changed-files:
+      - any-glob-to-any-file:
+          - apps/worker/**
+
+area:packages:
+  - changed-files:
+      - any-glob-to-any-file:
+          - packages/**
+
+area:database:
+  - changed-files:
+      - any-glob-to-any-file:
+          - packages/db/**
+          - packages/db/prisma/**
+
+area:contracts:
+  - changed-files:
+      - any-glob-to-any-file:
+          - packages/contracts/**
+
+area:ui:
+  - changed-files:
+      - any-glob-to-any-file:
+          - packages/ui/**
+          - apps/web/app/**
+
+area:infra:
+  - changed-files:
+      - any-glob-to-any-file:
+          - infra/**
+
+area:tests:
+  - changed-files:
+      - any-glob-to-any-file:
+          - tests/**
+          - "**/*.test.*"
+          - "**/*.spec.*"
+
+area:docs:
+  - changed-files:
+      - any-glob-to-any-file:
+          - docs/**
+          - README.md
+          - CONTRIBUTING.md
+          - SECURITY.md
+          - CHANGELOG.md
+          - DESIGN.md
+          - VERSION_MATRIX.md
+
+area:ci:
+  - changed-files:
+      - any-glob-to-any-file:
+          - .github/**
+          - biome.json
+          - turbo.json
+          - package.json
+          - pnpm-lock.yaml
+          - pnpm-workspace.yaml

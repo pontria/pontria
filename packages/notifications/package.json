@@ -1,0 +1,13 @@
+{
+  "name": "@ha-manager/notifications",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit --emitDeclarationOnly false"
+  },
+  "license": "Apache-2.0"
+}

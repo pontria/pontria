@@ -1,0 +1,44 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**", ".next/**", "!.next/cache/**"]
+    },
+    "typecheck": {
+      "dependsOn": ["^typecheck"],
+      "outputs": []
+    }
+  },
+  "globalPassThroughEnv": [
+    "DATABASE_URL",
+    "HA_PUBLIC_URL",
+    "BETTER_AUTH_URL",
+    "BETTER_AUTH_SECRET",
+    "BETTER_AUTH_SECRET_FILE",
+    "HA_MASTER_KEY",
+    "HA_MASTER_KEY_FILE",
+    "HA_BOOTSTRAP_TOKEN",
+    "HA_BOOTSTRAP_TOKEN_FILE",
+    "PORT",
+    "HA_AUTH_TEST_ORIGIN",
+    "HA_AUTH_TEST_EMAIL",
+    "HA_AUTH_TEST_PASSWORD",
+    "HA_SSH_TEST_ORIGIN",
+    "HA_SSH_TEST_EMAIL",
+    "HA_SSH_TEST_PASSWORD",
+    "HA_DEPLOY_TEST_ORIGIN",
+    "HA_DEPLOY_TEST_EMAIL",
+    "HA_DEPLOY_TEST_PASSWORD",
+    "HA_POSTGRES_TEST_ORIGIN",
+    "HA_POSTGRES_TEST_EMAIL",
+    "HA_POSTGRES_TEST_PASSWORD",
+    "HA_REDIS_TEST_ORIGIN",
+    "HA_REDIS_TEST_EMAIL",
+    "HA_REDIS_TEST_PASSWORD",
+    "HA_LAB_PANEL_IMAGE",
+    "HA_LAB_AUTH_SECRET",
+    "HA_LAB_MASTER_KEY",
+    "HA_LAB_BOOTSTRAP_TOKEN"
+  ]
+}
