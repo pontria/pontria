@@ -45,7 +45,7 @@
     "test:docker:campaign": "python3 tests/integration/campaign-docker.py"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.11.1",
+    "@axe-core/playwright": "4.14.1",
     "@biomejs/biome": "2.6.12",
     "@ha-manager/auth": "workspace:*",
     "@ha-manager/contracts": "workspace:*",
@@ -57,7 +57,7 @@
     "@types/pg": "8.23.1",
     "openapi-typescript": "7.13.0",
     "pg": "8.23.1",
-    "tsx": "4.23.1",
+    "tsx": "4.23.16",
     "turbo": "2.11.17",
     "typescript": "5.9.3",
     "vite": "8.4.6",
