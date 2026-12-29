@@ -71,12 +71,16 @@ try {
     await expect(
       page.getByRole("heading", { name: "Deployments" }),
     ).toBeVisible();
-    await expect(page.getByText("web-lab", { exact: true })).toBeVisible();
+    const deployment = page.getByRole("link", {
+      name: "web-lab Docker host",
+      exact: true,
+    });
+    await expect(deployment).toBeVisible();
     await expect(
       page.getByText("Ready", { exact: true }).first(),
     ).toBeVisible();
     await audit(page, `deployments ${width} ${colorScheme}`);
-    await page.getByRole("link", { name: /web-lab/ }).click();
+    await deployment.click();
     if (width === 1440 && colorScheme === "light") {
       await page
         .getByRole("button", { name: "Latest operation" })
@@ -100,7 +104,9 @@ try {
     if (width === 1440 && colorScheme === "light") {
       await page.getByRole("link", { name: /lab-private-renamed/ }).click();
       await page.getByRole("button", { name: "Diagnose" }).first().click();
-      await expect(page.getByText(/latence pairwise/i)).toBeVisible();
+      await expect(
+        page.getByText("Pairwise latency", { exact: true }),
+      ).toBeVisible();
     }
     await page.screenshot({
       path: new URL(`networks-${width}-${colorScheme}.png`, evidence).pathname,
