@@ -531,7 +531,7 @@ function NewServer({
           )}
         </div>
         <details className="rounded-lg border border-border/70 bg-muted/20 px-4 py-3 text-sm">
-          <summary className="cursor-pointer font-medium text-muted-foreground hover:text-foreground">
+          <summary className="cursor-pointer font-medium text-foreground">
             {t("Advanced options (high availability)")}
           </summary>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
