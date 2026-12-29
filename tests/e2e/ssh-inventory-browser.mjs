@@ -55,7 +55,7 @@ try {
     ).toBeVisible();
     await page.goto(`${origin}/app/servers`);
     await page.getByRole("button", { name: "Add server", exact: true }).click();
-    const route = page.getByLabel("SSH path");
+    const route = page.getByRole("combobox", { name: "SSH path" });
     await route.focus();
     await page.keyboard.press("Enter");
     const options = page.getByRole("listbox");
@@ -97,14 +97,20 @@ try {
       const form = page.locator("form").filter({
         has: page.getByRole("button", { name: "Save connection" }),
       });
-      await expect(form.getByLabel("Server name")).toHaveValue(
-        "Inventory server",
-      );
-      await form.getByLabel("SSH address").fill(legacyAddress);
-      await form.getByLabel("SSH port").fill("22442");
-      await form.getByLabel("Dedicated SSH account").fill("labssh");
+      await expect(
+        form.getByRole("textbox", { name: "Server name" }),
+      ).toHaveValue("Inventory server");
+      await form
+        .getByRole("textbox", { name: "SSH address" })
+        .fill(legacyAddress);
+      await form.getByRole("spinbutton", { name: "SSH port" }).fill("22442");
+      await form
+        .getByRole("textbox", { name: "Dedicated SSH account" })
+        .fill("labssh");
       await form.getByText("Advanced options (high availability)").click();
-      await form.getByLabel("Failure domain (optional)").fill("zone-ssh");
+      await form
+        .getByRole("textbox", { name: "Failure domain (optional)" })
+        .fill("zone-ssh");
       await form.getByRole("button", { name: "Save connection" }).click();
       await expect(form).toBeHidden();
       await expect(

@@ -95,8 +95,12 @@ try {
       const form = page.locator("form").filter({
         has: page.getByRole("button", { name: "Preview plan" }),
       });
-      await form.getByLabel("Cluster name").fill("redis-ui-preview");
-      await form.getByLabel("Primary set name").fill("redis-ui-master");
+      await form
+        .getByRole("textbox", { name: "Cluster name" })
+        .fill("redis-ui-preview");
+      await form
+        .getByRole("textbox", { name: "Primary set name" })
+        .fill("redis-ui-master");
       for (const index of [0, 1, 2]) {
         await form.locator(`input[name="dataPort${index}"]`).fill("6391");
         await form.locator(`input[name="sentinelPort${index}"]`).fill("26391");
