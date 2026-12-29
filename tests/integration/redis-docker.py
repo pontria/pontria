@@ -198,23 +198,13 @@ def experiment():
     def member_alias(member):
         return aliases[[s["id"] for s in servers].index(member["serverId"])]
 
-    def load_image(host, ref, tag):
-        tar = docker("save", ref, binary=True).stdout
-        output = docker(
+    def load_image(host, tag):
+        tar = docker("save", tag, binary=True).stdout
+        docker(
             "exec", "-i", host, "docker", "--host", "unix:///var/run/docker.sock", "load",
             stdin=tar, binary=True,
-        ).stdout
-        if isinstance(output, bytes):
-            output = output.decode()
-        for line in output.splitlines():
-            if "Loaded image ID:" in line:
-                loaded = line.split("Loaded image ID:")[1].strip()
-                if loaded.startswith("sha256:"):
-                    inner(host, "tag", loaded, tag)
-                return output
-            if "Loaded image:" in line:
-                return output
-        return output
+        )
+        inner(host, "image", "inspect", tag)
 
     def cluster_secrets(cluster_id):
         script = (
@@ -292,15 +282,13 @@ def experiment():
                     lambda host=host: inner(host, "version", "--format", "{{.Server.Version}}").stdout.strip(),
                     "Docker inside lab host", timeout=50,
                 )
-            etcd_id = docker("image", "inspect", ETCD_DIGEST_REF, "--format", "{{.Id}}").stdout.strip()
+            docker("tag", ETCD_DIGEST_REF, ETCD_LOCAL_TAG)
+            docker("tag", REDIS_DIGEST_REF, REDIS_LOCAL_TAG)
             for host in hosts:
                 started = time.monotonic()
-                load_image(host, PATRONI_IMAGE, PATRONI_IMAGE)
-                load_image(host, ETCD_DIGEST_REF, ETCD_LOCAL_TAG)
-                inner(host, "tag", etcd_id, ETCD_LOCAL_TAG)
-                redis_id = docker("image", "inspect", REDIS_DIGEST_REF, "--format", "{{.Id}}").stdout.strip()
-                load_image(host, REDIS_DIGEST_REF, REDIS_LOCAL_TAG)
-                inner(host, "tag", redis_id, REDIS_LOCAL_TAG)
+                load_image(host, PATRONI_IMAGE)
+                load_image(host, ETCD_LOCAL_TAG)
+                load_image(host, REDIS_LOCAL_TAG)
                 print(f"Images loaded on {host} in {time.monotonic() - started:.1f}s", flush=True)
             docker("run", "-d", "--name", panel, "--env-file", str(variables), "--network", front,
                    "-p", f"127.0.0.1:{panel_port}:3000", "--mount", f"source={volume},target=/data", PANEL_IMAGE)
