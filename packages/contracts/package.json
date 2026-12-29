@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@hono/zod-openapi": "1.7.0",
-    "hono": "4.13.28",
+    "hono": "5.0.6",
     "zod": "4.6.7",
     "openapi-fetch": "0.17.0"
   },
