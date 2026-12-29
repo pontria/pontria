@@ -76,7 +76,7 @@ Target server requirements: Linux with OpenSSH/SFTP and root or `sudo -n` access
 The production image is built from the repository root or pulled from the repository's GHCR registry (see [Images, releases and signatures](#images-releases-and-signatures)).
 
 ```sh
-git clone <repository-url> pontria && cd pontria
+git clone https://github.com/pontria/pontria.git pontria && cd pontria
 cp infra/release/release.env.example .env.release
 # Fill in BETTER_AUTH_URL, BETTER_AUTH_SECRET, HA_MASTER_KEY and HA_BOOTSTRAP_TOKEN,
 # then set HA_MANAGER_IMAGE if needed.
@@ -138,7 +138,7 @@ Health endpoints: `/api/v1/health/live` (liveness) and `/api/v1/health/ready` (S
 The [Release](../../actions/workflows/release.yml) workflow runs on every `v*` tag (for example `v0.1.0-alpha.1`) or manually:
 
 - builds `infra/control-plane/Dockerfile` for `linux/amd64` and `linux/arm64`;
-- publishes semantic tags and the image digest to **GHCR** (`ghcr.io/<owner>/<repo>`);
+- publishes semantic tags and the image digest to **GHCR** (`ghcr.io/pontria/pontria`);
 - generates Buildx provenance attestations and SBOM;
 - signs the digest with **cosign** in keyless (OIDC) mode;
 - creates a **GitHub Release** from the matching [CHANGELOG.md](CHANGELOG.md) section.
@@ -146,7 +146,7 @@ The [Release](../../actions/workflows/release.yml) workflow runs on every `v*` t
 Each release exposes the digest to pin in production:
 
 ```sh
-docker pull ghcr.io/<owner>/<repo>@sha256:<digest>
+docker pull ghcr.io/pontria/pontria@sha256:<digest>
 ```
 
 For a local release candidate using `syft`/`cosign` when available: `scripts/release.sh <version>` (writes a manifest to `artifacts/release-<version>/`). Lab images are still built locally.

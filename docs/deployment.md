@@ -51,7 +51,7 @@ Behavior may vary depending on the reverse proxy; check authentication, secure c
 
 ## Release and publication
 
-Each `v*` tag triggers the `.github/workflows/release.yml` workflow (also runnable manually with a tag): it checks that the tag matches the version in `package.json`, builds the multi-arch image (`linux/amd64`, `linux/arm64`), publishes it to GHCR (`ghcr.io/<owner>/<repo>`) with semantic tags and digest, attaches Buildx provenance and SBOM, signs the digest with `cosign` in keyless mode, then creates the GitHub Release from `CHANGELOG.md`.
+Each `v*` tag triggers the `.github/workflows/release.yml` workflow (also runnable manually with a tag): it checks that the tag matches the version in `package.json`, builds the multi-arch image (`linux/amd64`, `linux/arm64`), publishes it to GHCR (`ghcr.io/pontria/pontria`) with semantic tags and digest, attaches Buildx provenance and SBOM, signs the digest with `cosign` in keyless mode, then creates the GitHub Release from `CHANGELOG.md`.
 
 For a locally built candidate, `scripts/release.sh <version>` builds the image with OCI metadata and writes a manifest to `artifacts/release-<version>/`. It attempts `syft` (CycloneDX SBOM) and `cosign` (signature); if these tools or keys are missing, it reports this explicitly without claiming that an SBOM or signature was produced.
 
