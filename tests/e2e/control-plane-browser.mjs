@@ -90,7 +90,7 @@ try {
         await page.keyboard.press("Enter");
       }
       await page.getByRole("link", { name: "Settings" }).click();
-      const settings = page.getByLabel("Workspace name", { exact: true });
+      const settings = page.getByRole("textbox", { name: /Workspace name/ });
       await settings.waitFor();
       assert.equal(await settings.inputValue(), "Persistent settings");
 
