@@ -154,7 +154,7 @@ def access_test(call, plan, apply_plan, wait_operation, ready, diagnostic, inner
     collision = create("pg-port-block", "write", 5432, 18091)
     assert "E_PORT_CONFLICT" in change(collision, [0], blocked=True)["blockingChecks"]
     change(writer, [0])
-    assert "seul proxy" in " ".join(get(writer)["warnings"])
+    assert "The entry point depends on a single proxy." in get(writer)["warnings"]
     initial_proxy = container(writer, 0)
     assert initial_proxy
 
