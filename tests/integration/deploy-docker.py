@@ -384,10 +384,11 @@ def experiment():
                   .run(new Date(Date.now() - 60000).toISOString(), process.argv[1]);
                 db.close();"""
             docker("exec", panel, "node", "-e", seed, server["id"])
-            assert not call(f"/deployments/{web_id}/preflight")["ready"]
+            stale_preflight = call(f"/deployments/{web_id}/preflight")
+            assert not stale_preflight["ready"], stale_preflight
+            assert any(issue["code"] == "E_STALE_PLAN" for issue in stale_preflight["issues"]), stale_preflight
             stale_apply = apply_plan(stale_plan, expected=422)
             assert stale_apply["code"] == "E_PREFLIGHT_INVALID", stale_apply
-            assert any("stale" in issue["message"] for issue in call(f"/deployments/{web_id}/preflight")["issues"])
             assert diagnostic(server["id"])["sftp"] == "verified"
             assert call(f"/deployments/{web_id}/preflight")["ready"]
             expired = plan(service_intent(web_id, "web-lab", 18080, volume=True, generation=3, server_id=server["id"]))
