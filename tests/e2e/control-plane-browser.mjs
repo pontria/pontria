@@ -89,7 +89,7 @@ try {
         );
         await page.keyboard.press("Enter");
       }
-      await page.getByRole("link", { name: "Settings" }).click();
+      await page.getByRole("link", { name: "Settings", exact: true }).click();
       const settings = page.getByRole("textbox", { name: /Workspace name/ });
       await settings.waitFor();
       assert.equal(await settings.inputValue(), "Persistent settings");

@@ -10,6 +10,8 @@ LABEL org.opencontainers.image.title="Pontria" \
       org.opencontainers.image.revision="${VCS_REF}" \
       org.opencontainers.image.licenses="Apache-2.0"
 
+# Resolve packages from Bookworm repositories to pick up security updates.
+# hadolint ignore=DL3008
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates openssl python3 make g++ \
     && npm install --global pnpm@12.29.0 \
@@ -39,6 +41,8 @@ RUN pnpm --filter @ha-manager/db db:generate \
     && pnpm --filter @ha-manager/web build
 
 FROM base AS runtime
+# Resolve packages from Bookworm repositories to pick up security updates.
+# hadolint ignore=DL3008
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates openssh-client openssl tini util-linux curl \
     && apt-get purge -y --auto-remove python3 make g++ \

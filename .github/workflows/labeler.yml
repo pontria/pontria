@@ -19,6 +19,7 @@ jobs:
       # Use the default-branch rules and GitHub metadata only.
       - name: Find open pull request
         id: pr
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           HEAD_OWNER: ${{ github.event.workflow_run.head_repository.owner.login }}
