@@ -136,7 +136,13 @@ try {
           page.getByText(/configureAccessReplica|drainAccessReplica/),
         ).toHaveCount(0);
         await expect(
-          page.getByText("node-one", { exact: true }).first(),
+          page
+            .locator("section")
+            .filter({
+              has: page.getByRole("heading", { name: "Planned sequence" }),
+            })
+            .getByText("node-one", { exact: true })
+            .first(),
         ).toBeVisible();
         await page.screenshot({
           path: new URL("access-plan-review.png", evidence).pathname,
