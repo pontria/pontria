@@ -53,6 +53,8 @@ def experiment():
         panel_port = listener.getsockname()[1]
     origin = f"http://127.0.0.1:{panel_port}"
     front = f"{PREFIX}-front"
+    network_id = PREFIX.rsplit("-", 1)[1]
+    address_prefix = f"10.{int(network_id[:2], 16)}.{int(network_id[2:4], 16)}"
     volume = f"{PREFIX}-data"
     panel = f"{PREFIX}-panel"
     hosts = [f"{PREFIX}-one", f"{PREFIX}-two", f"{PREFIX}-three"]
@@ -272,11 +274,14 @@ def experiment():
             f"HA_MASTER_KEY={master_key}", f"HA_BOOTSTRAP_TOKEN={token}", "",
         )), encoding="utf8")
         try:
-            docker("network", "create", "--label", "com.ha-manager.lab=redis", front)
+            # Reserve the hosts' addresses outside the dynamic pool for reattachment.
+            docker("network", "create", "--label", "com.ha-manager.lab=redis",
+                   "--subnet", f"{address_prefix}.0/24", "--ip-range", f"{address_prefix}.128/25", front)
             docker("volume", "create", "--label", "com.ha-manager.lab=redis", volume)
-            for host, alias in zip(hosts, aliases):
+            for index, (host, alias) in enumerate(zip(hosts, aliases), start=10):
                 docker("run", "-d", "--name", host, "--privileged", "--network", front,
-                       "--network-alias", alias, "-e", "LAB_SSH_PORT=22", HOST_IMAGE)
+                       "--ip", f"{address_prefix}.{index}", "--network-alias", alias,
+                       "-e", "LAB_SSH_PORT=22", HOST_IMAGE)
             for host in hosts:
                 eventually(
                     lambda host=host: inner(host, "version", "--format", "{{.Server.Version}}").stdout.strip(),
