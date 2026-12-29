@@ -69,20 +69,6 @@ updates:
           - "*"
 
   - package-ecosystem: docker
-    directory: /infra/release
-    schedule:
-      interval: weekly
-      day: monday
-      time: "06:00"
-      timezone: Europe/Paris
-    open-pull-requests-limit: 5
-    labels:
-      - dependencies
-      - docker
-    commit-message:
-      prefix: "chore(docker)"
-
-  - package-ecosystem: docker
     directory: /infra/lab/orchestration
     schedule:
       interval: weekly

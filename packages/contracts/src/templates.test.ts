@@ -126,7 +126,7 @@ describe("deployment templates", () => {
   });
 
   it("materializes secret placeholders safely for compose", () => {
-    const secretId = "3d8f7133-bd56-4689-bdf7-aa69a5a751b0";
+    const secretId = "00000000-0000-4000-8000-000000000001";
     const artifact = `      PASSWORD: "__HA_SECRET_${secretId}__"\n`;
     const materialized = substituteServiceSecretPlaceholder(
       artifact,
