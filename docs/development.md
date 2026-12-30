@@ -58,4 +58,4 @@ Open `http://127.0.0.1:3000`, create the first administrator account, then remov
 - HTTP liveness: `/api/v1/health/live`; SQLite and worker readiness: `/api/v1/health/ready`.
 - `HA_AUTH_IMAGE=pontria:local pnpm test:docker:auth` uses an ephemeral volume, a loopback port and generated secrets. `HA_AUTH_BROWSER=1` also enables browser tests after installing Chromium via Playwright.
 - For a consistent SQLite backup: `docker exec ha-manager node infra/control-plane/backup.mjs /data/ha-manager-backup.sqlite`, then extract the backup to protected storage. The command refuses to overwrite an existing file.
-- To verify a restore, start an isolated container with a separate volume populated from the backup and the matching secrets. The operating procedure is described in [deployment.md](deployment.md).
+- To verify a restore, start an isolated container with a separate volume populated from the backup and the matching secrets. The operating procedure is described in [Operate Pontria](operating-pontria.md).

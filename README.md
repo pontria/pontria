@@ -95,7 +95,7 @@ docker run -d --name pontria --env-file .env.release \
   pontria:local
 ```
 
-Open `http://127.0.0.1:3000`, create the first administrator account with the bootstrap token, then remove `HA_BOOTSTRAP_TOKEN` from the environment. Variables, HTTPS reverse proxy setup, upgrades and restore procedures are covered in the [deployment guide](docs/deployment.md).
+Open `http://127.0.0.1:3000`, create the first administrator account with the bootstrap token, then remove `HA_BOOTSTRAP_TOKEN` from the environment. See [Docker Compose deployment](docs/deployment.md) for HTTPS setup or [Coolify deployment](docs/deploy-coolify.md) for the Coolify template.
 
 Expose Pontria only behind an HTTPS reverse proxy for remote access. The API and its OpenAPI documentation are served at `/api/v1` and `/api/v1/openapi.json`.
 
@@ -196,7 +196,9 @@ Exact versions and licenses are recorded in [VERSION_MATRIX.md](VERSION_MATRIX.m
 ## Documentation
 
 - [Local development](docs/development.md)
-- [Deployment and operations](docs/deployment.md)
+- [Deploy with Docker Compose](docs/deployment.md)
+- [Deploy on Coolify](docs/deploy-coolify.md)
+- [Operate Pontria](docs/operating-pontria.md)
 - [VPS lab](docs/lab-vps.md)
 - [SSH inventory](docs/ssh-inventory.md)
 - [Docker orchestration](docs/orchestration.md)
