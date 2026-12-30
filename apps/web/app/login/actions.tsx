@@ -21,6 +21,20 @@ export async function send(
   });
 }
 
+async function responseMessage(
+  response: Response,
+  fallback: string,
+): Promise<string> {
+  try {
+    const body = (await response.json()) as { message?: unknown };
+    if (typeof body.message === "string" && body.message.trim().length > 0)
+      return body.message;
+  } catch {
+    /* non-JSON proxy or network response */
+  }
+  return fallback;
+}
+
 export function CredentialForm({ initialized }: { initialized: boolean }) {
   const t = useTranslations();
   const router = useRouter();
@@ -44,9 +58,7 @@ export function CredentialForm({ initialized }: { initialized: boolean }) {
         });
         if (!setup.ok) {
           setError(
-            setup.status === 403
-              ? t("Check the installation token.")
-              : t("Could not complete setup."),
+            await responseMessage(setup, t("Could not complete setup.")),
           );
           return;
         }

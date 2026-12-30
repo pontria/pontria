@@ -61,7 +61,7 @@ const mutation = z.strictObject({
   locale: z.enum(["fr", "en"]),
 });
 const bootstrap = z.strictObject({
-  token: z.string().min(32).max(256),
+  token: z.string().trim().min(32).max(256),
   workspaceName: z.string().trim().min(1).max(100),
   name: z.string().trim().min(1).max(100),
   email: z

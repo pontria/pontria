@@ -56,8 +56,9 @@ def run_scenario():
         try:
             response = client.open(request, timeout=3)
         except urllib.error.HTTPError as error:
-            assert error.code == expected, f"{method} {path}: {error.code}, expected {expected}"
-            return None
+            body = json.load(error)
+            assert error.code == expected, f"{method} {path}: {error.code}, expected {expected}, {body}"
+            return body
         with response:
             assert response.status == expected, f"{method} {path}: {response.status}"
             return json.load(response)
@@ -98,9 +99,9 @@ def run_scenario():
             assert call(guest, "/setup") == {"initialized": False}
             call(guest, "/settings", expected=401)
             data = {**credentials, "token": token, "name": "Test administrator", "workspaceName": "Initial workspace"}
-            call(guest, "/setup", "POST", data, expected=403, origin_header="https://foreign.example.invalid")
-            call(guest, "/setup", "POST", {**data, "token": secrets.token_urlsafe(33)}, expected=403)
-            assert call(guest, "/setup", "POST", data, expected=201) == {"initialized": True}
+            assert call(guest, "/setup", "POST", data, expected=403, origin_header="https://foreign.example.invalid")["message"] == "Request origin rejected."
+            assert call(guest, "/setup", "POST", {**data, "token": secrets.token_urlsafe(33)}, expected=403)["message"] == "Invalid setup token."
+            assert call(guest, "/setup", "POST", {**data, "token": f"  {token}\n"}, expected=201) == {"initialized": True}
             call(guest, "/setup", "POST", data, expected=409)
             call(guest, "/auth/sign-up/email", "POST", data, expected=404)
             call(admin, "/auth/sign-in/email", "POST", credentials)

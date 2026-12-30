@@ -80,7 +80,7 @@ git clone https://github.com/pontria/pontria.git pontria && cd pontria
 cp infra/release/release.env.example .env.release
 # Fill in BETTER_AUTH_URL, BETTER_AUTH_SECRET, HA_MASTER_KEY and HA_BOOTSTRAP_TOKEN,
 # then set HA_MANAGER_IMAGE if needed.
-docker compose -f infra/release/compose.yaml --env-file .env.release up -d
+docker compose --project-directory . -f infra/release/compose.yaml --env-file .env.release up -d
 curl -fsS http://127.0.0.1:3000/api/v1/health/ready
 ```
 

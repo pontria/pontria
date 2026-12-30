@@ -21,6 +21,16 @@ try {
       "BETTER_AUTH_SECRET_FILE or BETTER_AUTH_SECRET must provide at least 32 characters.",
     );
   }
+  const bootstrap = value("HA_BOOTSTRAP_TOKEN");
+  if (
+    bootstrap !== undefined &&
+    bootstrap.length > 0 &&
+    bootstrap.length < 32
+  ) {
+    throw new Error(
+      "HA_BOOTSTRAP_TOKEN_FILE or HA_BOOTSTRAP_TOKEN must provide at least 32 characters when set.",
+    );
+  }
   let origin;
   try {
     origin = new URL(process.env.BETTER_AUTH_URL);
@@ -41,7 +51,7 @@ try {
   }
   if (process.env.DATABASE_URL !== "file:/data/ha-manager.sqlite") {
     throw new Error(
-      "The development container requires file:/data/ha-manager.sqlite.",
+      "DATABASE_URL must be file:/data/ha-manager.sqlite in the container.",
     );
   }
 } catch (error) {

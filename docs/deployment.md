@@ -18,7 +18,7 @@ Copy `infra/release/release.env.example` to a private file and inject secrets ou
 ```sh
 cp infra/release/release.env.example .env.release
 # set HA_MANAGER_IMAGE to ghcr.io/pontria/pontria:latest and fill in the secrets and BETTER_AUTH_URL
-docker compose -f infra/release/compose.yaml --env-file .env.release up -d
+docker compose --project-directory . -f infra/release/compose.yaml --env-file .env.release up -d
 curl -fsS http://127.0.0.1:3000/api/v1/health/ready
 ```
 
@@ -26,7 +26,7 @@ Open `http://127.0.0.1:3000` with the default port mapping. Create the first adm
 
 ## Update the image
 
-The release workflow updates `latest` automatically for stable releases. The current alpha was tagged `latest` manually. A new beta does not move this alias automatically. Back up the control plane, then use `docker compose -f infra/release/compose.yaml --env-file .env.release pull` and rerun the startup command with the same volume. Set `HA_MANAGER_IMAGE` to a version tag or digest to pin the installation.
+The release workflow updates `latest` automatically for stable releases. The current alpha was tagged `latest` manually. A new beta does not move this alias automatically. Back up the control plane, then use `docker compose --project-directory . -f infra/release/compose.yaml --env-file .env.release pull` and rerun the startup command with the same volume. Set `HA_MANAGER_IMAGE` to a version tag or digest to pin the installation.
 
 ## Configure HTTPS
 
