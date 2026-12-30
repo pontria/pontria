@@ -15,7 +15,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: release
+  group: release-${{ inputs.tag || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -169,7 +169,7 @@ jobs:
             type=semver,pattern={{version}},value=${{ env.RELEASE_TAG }}
             type=semver,pattern={{major}}.{{minor}},value=${{ env.RELEASE_TAG }}
             type=semver,pattern={{major}},value=${{ env.RELEASE_TAG }}
-            type=raw,value=latest
+            type=raw,value=latest,enable=${{ !contains(env.RELEASE_TAG, '-') }}
             type=sha,prefix=sha-
           labels: |
             org.opencontainers.image.title=Pontria

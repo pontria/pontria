@@ -45,7 +45,7 @@ volumes:
 
 ## Verify and upgrade
 
-Verify `/api/v1/health/ready` over HTTPS and check that real-time updates reach the browser. Use **Pull latest and restart** to apply a new release to the same resource. Keep the existing volume. Set a version tag or digest to pin a specific release.
+Verify `/api/v1/health/ready` over HTTPS and check that real-time updates reach the browser. Use **Pull latest and restart** to apply a new release to the same resource. Keep the existing volume. Stable releases update `latest` automatically. The current alpha was tagged manually, and future prereleases do not move the tag automatically. Set a version tag or digest to pin a specific release.
 
 The public image has been tested on a fresh standalone Docker Compose deployment. Verify variable generation, HTTPS authentication, and SSE on your Coolify instance. See the [Coolify Compose guide](https://coolify.io/docs/services/configuration/docker-compose).
 

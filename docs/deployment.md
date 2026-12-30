@@ -6,6 +6,7 @@ Use this guide for a standalone Docker installation. For a Coolify-managed servi
 
 Copy `infra/release/release.env.example` to a private file and inject secrets outside the image:
 
+- `HA_MANAGER_IMAGE=ghcr.io/pontria/pontria:latest` to follow the floating tag, or use a version tag or digest to pin the installation;
 - `BETTER_AUTH_URL=https://<domain>`: exact public origin, in HTTPS behind a reverse proxy;
 - `BETTER_AUTH_SECRET`: at least 32 random bytes, or the `_FILE` variant;
 - `HA_MASTER_KEY`: 32 random bytes in base64, or `HA_MASTER_KEY_FILE`, to be kept **separately** from `/data` and backups;
@@ -16,7 +17,7 @@ Copy `infra/release/release.env.example` to a private file and inject secrets ou
 
 ```sh
 cp infra/release/release.env.example .env.release
-# fill in the secrets and BETTER_AUTH_URL, then:
+# set HA_MANAGER_IMAGE to ghcr.io/pontria/pontria:latest and fill in the secrets and BETTER_AUTH_URL
 docker compose -f infra/release/compose.yaml --env-file .env.release up -d
 curl -fsS http://127.0.0.1:3000/api/v1/health/ready
 ```
@@ -25,7 +26,7 @@ Open `http://127.0.0.1:3000` with the default port mapping. Create the first adm
 
 ## Update the image
 
-The release workflow publishes `latest` alongside each version tag, including prereleases. Back up the control plane, then use `docker compose -f infra/release/compose.yaml --env-file .env.release pull` and rerun the startup command with the same volume. Set `HA_MANAGER_IMAGE` to a version tag or digest to pin the installation.
+The release workflow updates `latest` automatically for stable releases. The current alpha was tagged `latest` manually. A new beta does not move this alias automatically. Back up the control plane, then use `docker compose -f infra/release/compose.yaml --env-file .env.release pull` and rerun the startup command with the same volume. Set `HA_MANAGER_IMAGE` to a version tag or digest to pin the installation.
 
 ## Configure HTTPS
 
