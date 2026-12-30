@@ -1,6 +1,6 @@
 # Project Status
 
-Version: **0.1.0-alpha.1** (first public alpha).
+Version: **0.1.0-alpha.2** (first public alpha).
 
 Pontria provides a self-hosted Control Plane for SSH inventory, Docker deployment, PostgreSQL HA clusters (Patroni + etcd) and Redis HA clusters (Sentinel), access points, backups, monitoring, alerts and cluster lifecycle management.
 

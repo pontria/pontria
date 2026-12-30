@@ -2,6 +2,14 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) and [Semantic Versioning](https://semver.org/lang/fr/).
 
+## [0.1.0-alpha.2] - 2026-12-30
+
+### Fixed
+
+- Clarify setup token, origin and deployment checks
+- Publish latest for Pontria releases
+- Use Pontria repository URLs in docs and release config
+
 ## [0.1.0-alpha.1] - 2026-12-29
 
 First public alpha of Pontria.

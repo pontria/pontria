@@ -1,6 +1,6 @@
 services:
   ha-manager:
-    image: ${HA_MANAGER_IMAGE:-ghcr.io/pontria/pontria:0.1.0-alpha.1}
+    image: ${HA_MANAGER_IMAGE:-ghcr.io/pontria/pontria:0.1.0-alpha.2}
     pull_policy: if_not_present
     container_name: ha-manager
     restart: unless-stopped

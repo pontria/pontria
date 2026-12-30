@@ -68,7 +68,7 @@
     "@ha-manager/notifications": "workspace:*"
   },
   "type": "module",
-  "version": "0.1.0-alpha.1",
+  "version": "0.1.0-alpha.2",
   "description": "Pontria — Self-hosted control plane for Linux servers, Docker deployments, PostgreSQL HA, and Redis HA",
   "license": "Apache-2.0"
 }
