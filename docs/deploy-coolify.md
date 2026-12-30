@@ -13,7 +13,7 @@ In your Coolify project, create a **Docker Compose Empty** resource and paste th
 
 services:
   pontria:
-    image: ghcr.io/pontria/pontria:0.1.0-alpha.1
+    image: ghcr.io/pontria/pontria:latest
     restart: unless-stopped
     environment:
       - SERVICE_URL_PONTRIA_3000
@@ -45,7 +45,7 @@ volumes:
 
 ## Verify and upgrade
 
-Verify `/api/v1/health/ready` over HTTPS and check that real-time updates reach the browser. To upgrade, change the image tag and redeploy the same resource with its existing volume.
+Verify `/api/v1/health/ready` over HTTPS and check that real-time updates reach the browser. Use **Pull latest and restart** to apply a new release to the same resource. Keep the existing volume. Set a version tag or digest to pin a specific release.
 
 The public image has been tested on a fresh standalone Docker Compose deployment. Verify variable generation, HTTPS authentication, and SSE on your Coolify instance. See the [Coolify Compose guide](https://coolify.io/docs/services/configuration/docker-compose).
 

@@ -23,6 +23,10 @@ curl -fsS http://127.0.0.1:3000/api/v1/health/ready
 
 Open `http://127.0.0.1:3000` with the default port mapping. Create the first administrator with the bootstrap token and verify sign-in. Remove the token from the environment and recreate the container with the same volume.
 
+## Update the image
+
+The release workflow publishes `latest` alongside each version tag, including prereleases. Back up the control plane, then use `docker compose -f infra/release/compose.yaml --env-file .env.release pull` and rerun the startup command with the same volume. Set `HA_MANAGER_IMAGE` to a version tag or digest to pin the installation.
+
 ## Configure HTTPS
 
 For a deployment behind a reverse proxy or a containerized platform:
