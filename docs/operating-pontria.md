@@ -22,6 +22,20 @@ The named volume is kept by default; never delete or recreate `/data` to "fix" a
 
 ## Release and publication
 
-Each `v*` tag triggers the `.github/workflows/release.yml` workflow (also runnable manually with a tag): it checks that the tag matches the version in `package.json`, builds the multi-arch image (`linux/amd64`, `linux/arm64`), publishes it to GHCR (`ghcr.io/pontria/pontria`) with semantic tags and digest, attaches Buildx provenance and SBOM, signs the digest with `cosign` in keyless mode, then creates the GitHub Release from `CHANGELOG.md`.
+Prepare a release from a clean worktree with `pnpm release:prepare`:
+
+```sh
+pnpm release:prepare alpha            # on dev: 0.1.0-alpha.1 -> 0.1.0-alpha.2
+pnpm release:prepare beta             # on dev: 0.1.0-alpha.2 -> 0.1.0-beta.1
+pnpm release:prepare stable           # on main: 0.1.0-beta.1 -> 0.1.0
+pnpm release:prepare patch            # on main: 0.1.0 -> 0.1.1 (also minor, major)
+pnpm release:prepare 0.2.0-alpha.1    # explicit version
+```
+
+Useful options: `--dry-run` prints the computed version, tag and generated notes without writing; `--edit` opens the generated `CHANGELOG.md` section in `$GIT_EDITOR`/`$EDITOR` before committing; `--push` pushes the branch and tag; `--allow-any-branch` skips the default `dev` (prerelease) / `main` (stable) branch check.
+
+The script derives the next SemVer version, updates `package.json`, `CHANGELOG.md` (grouping commits since the previous `v*` tag by Conventional Commit type), the README badge, `docs/status.md`, and the default release image references, then commits `chore: prepare v<version>` and creates the annotated `v<version>` tag. Without `--push`, it prints the two `git push` commands to run. It then leaves the image build, signature and GitHub Release to the workflow.
+
+Each `v*` tag triggers the `.github/workflows/release.yml` workflow (also runnable manually with a tag): it checks that the tag matches the version in `package.json` and that `CHANGELOG.md` contains the matching section, builds the multi-arch image (`linux/amd64`, `linux/arm64`), publishes it to GHCR (`ghcr.io/pontria/pontria`) with semantic tags and digest, attaches Buildx provenance and SBOM, signs the digest with `cosign` in keyless mode, then creates the GitHub Release from `CHANGELOG.md`.
 
 For a locally built candidate, `scripts/release.sh <version>` builds the image with OCI metadata and writes a manifest to `artifacts/release-<version>/`. It attempts `syft` (CycloneDX SBOM) and `cosign` (signature); if these tools or keys are missing, it reports this explicitly without claiming that an SBOM or signature was produced.

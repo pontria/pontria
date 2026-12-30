@@ -71,6 +71,10 @@ Screenshots produced by browser scenarios are written under `test-results/screen
 
 Commits ideally follow the Conventional Commits format (`feat:`, `fix:`, `docs:`, `test:`, `chore:`).
 
+## Releases
+
+Releases are prepared from a clean worktree with `pnpm release:prepare <alpha|beta|rc|stable|patch|minor|major|version>`. Prereleases are prepared from `dev`, stable releases from `main` after merging `dev`. The script updates the version references, generates the `CHANGELOG.md` section from commits since the previous tag, commits and creates the annotated tag; add `--dry-run`, `--edit` or `--push` as needed. Pushing the `v*` tag triggers the Release workflow. See [docs/operating-pontria.md](docs/operating-pontria.md#release-and-publication).
+
 ## Secrets and Local Data
 
 Do not commit `.env`, keys, `.data/` databases, or files in `test-results/`. Configuration examples remain in `.env.example`.

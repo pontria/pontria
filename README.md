@@ -135,7 +135,7 @@ Health endpoints: `/api/v1/health/live` (liveness) and `/api/v1/health/ready` (S
 
 ## Images, releases and signatures
 
-The [Release](../../actions/workflows/release.yml) workflow runs on every `v*` tag (for example `v0.1.0-alpha.1`) or manually:
+Prepare a release with `pnpm release:prepare <alpha|beta|rc|stable|patch|minor|major|version>` (add `--dry-run` to preview or `--edit` to review the generated notes). Pushing the resulting `v*` tag triggers the [Release](../../actions/workflows/release.yml) workflow, which also runs manually with an existing tag:
 
 - builds `infra/control-plane/Dockerfile` for `linux/amd64` and `linux/arm64`;
 - publishes semantic tags and the image digest to **GHCR** (`ghcr.io/pontria/pontria`);

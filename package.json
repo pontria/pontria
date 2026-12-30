@@ -16,6 +16,7 @@
     "generate:contracts": "tsx scripts/generate-contracts.ts",
     "check:contracts": "tsx scripts/generate-contracts.ts --check",
     "check:ui-registry": "tsx scripts/check-ui-registry.ts",
+    "release:prepare": "tsx scripts/release.ts",
     "db:generate": "pnpm --filter @ha-manager/db db:generate",
     "dev": "tsx scripts/dev.ts",
     "dx": "tsx scripts/dev.ts --setup",

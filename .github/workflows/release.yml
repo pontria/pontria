@@ -221,7 +221,8 @@ jobs:
             found { print }
           ' CHANGELOG.md > "$notes_file"
           if [[ ! -s "$notes_file" ]]; then
-            echo "Release notes for ${VERSION} were not found in CHANGELOG.md." > "$notes_file"
+            echo "Release notes for ${VERSION} were not found in CHANGELOG.md." >&2
+            exit 1
           fi
           {
             echo ""
