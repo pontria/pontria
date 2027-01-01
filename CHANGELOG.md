@@ -2,6 +2,12 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) and [Semantic Versioning](https://semver.org/lang/fr/).
 
+## [0.1.0-alpha.3] - 2027-01-01
+
+### Fixed
+
+- Pull cluster images on fresh servers
+
 ## [0.1.0-alpha.2] - 2026-12-30
 
 ### Fixed

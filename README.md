@@ -13,7 +13,7 @@
   <a href="../../actions/workflows/ci.yml"><img src="../../actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="../../actions/workflows/release.yml"><img src="../../actions/workflows/release.yml/badge.svg" alt="Release" /></a>
   <a href="../../actions/workflows/codeql.yml"><img src="../../actions/workflows/codeql.yml/badge.svg" alt="CodeQL" /></a>
-  <img src="https://img.shields.io/badge/version-0.1.0--alpha.2-f59e0b" alt="Version 0.1.0-alpha.2" />
+  <img src="https://img.shields.io/badge/version-0.1.0--alpha.3-f59e0b" alt="Version 0.1.0-alpha.3" />
   <img src="https://img.shields.io/badge/status-public%20alpha-f59e0b" alt="Public alpha" />
   <img src="https://img.shields.io/badge/node-%5E26.15.1-339933?logo=node.js&amp;logoColor=white" alt="Node 26.15.1" />
   <img src="https://img.shields.io/badge/pnpm-12.29.0-f69220?logo=pnpm&amp;logoColor=white" alt="pnpm 12.29.0" />
@@ -21,7 +21,7 @@
 </p>
 
 > [!WARNING]
-> **Public alpha (`0.1.0-alpha.2`)**: Pontria is ready to discover and test the control plane, but it is not yet certified for critical production workloads. Read [project status and known limitations](docs/status.md) before any important use.
+> **Public alpha (`0.1.0-alpha.3`)**: Pontria is ready to discover and test the control plane, but it is not yet certified for critical production workloads. Read [project status and known limitations](docs/status.md) before any important use.
 
 ---
 
