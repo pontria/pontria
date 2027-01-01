@@ -53,7 +53,7 @@ Images are pinned by tag and digest in `infra/` (see also `infra/lab/engine-cand
 | Component                       | Version                          | License                                        | Source                             |
 | ------------------------------- | -------------------------------- | ---------------------------------------------- | ---------------------------------- |
 | PostgreSQL                      | 18.7                             | PostgreSQL License                             | https://www.postgresql.org/        |
-| Patroni                         | 5.0.0                            | MIT                                            | https://github.com/patroni/patroni |
+| Patroni (`ghcr.io/pontria/patroni:5.0.0`) | 5.0.0                   | MIT                                            | https://github.com/patroni/patroni |
 | etcd                            | 3.6.11                           | Apache-2.0                                     | https://etcd.io/                   |
 | Redis                           | 8.4.10                           | RSALv2 / SSPLv1 / AGPLv3 at your choice        | https://redis.io/legal/licenses/   |
 | HAProxy                         | 3.2.29                           | GPL-2.0-or-later with exceptions               | https://www.haproxy.org/           |
@@ -85,3 +85,5 @@ The logos of these tools in `apps/web/public/template-icons/` come from their of
 ## Lab and CI tools
 
 GitHub Actions workflows use actions pinned by SHA and scan images (`gitleaks`, `hadolint`, `shellcheck`, `trivy`) pinned by digest in `.github/workflows/ci.yml`. These tools are not required to run Pontria outside CI.
+
+The Patroni image workflow uses [Docker Setup QEMU v4.4.0](https://github.com/docker/setup-qemu-action/tree/v4.4.0) (Apache-2.0) to build the ARM64 image on the AMD64 runner.

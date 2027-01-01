@@ -55,7 +55,7 @@ The result returns the private address actually reachable from the private netwo
 - RDB backups, restoration and retention policies are described in [operations-center.md](operations-center.md).
 - Redis Cluster sharding is not offered. Replacing a Sentinel is described in [lifecycle.md](lifecycle.md).
 - The PostgreSQL hardware watchdog remains blocked in `required` mode without a dedicated test.
-- The lab loads the digest-verified Redis image then tags it for Docker-in-Docker.
+- Redis is pulled automatically from the digest-pinned official image on first apply; offline labs can override it with `HA_LAB_REDIS_IMAGE` after loading the image locally.
 
 ## Lab tests
 

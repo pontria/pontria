@@ -271,7 +271,9 @@ def experiment():
         variables.touch(mode=0o600)
         variables.write_text("\n".join((
             f"BETTER_AUTH_URL={origin}", f"BETTER_AUTH_SECRET={auth_secret}",
-            f"HA_MASTER_KEY={master_key}", f"HA_BOOTSTRAP_TOKEN={token}", "",
+            f"HA_MASTER_KEY={master_key}", f"HA_BOOTSTRAP_TOKEN={token}",
+            f"HA_LAB_PATRONI_IMAGE={PATRONI_IMAGE}", f"HA_LAB_ETCD_IMAGE={ETCD_LOCAL_TAG}",
+            f"HA_LAB_REDIS_IMAGE={REDIS_LOCAL_TAG}", "",
         )), encoding="utf8")
         try:
             # Reserve the hosts' addresses outside the dynamic pool for reattachment.

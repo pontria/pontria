@@ -13,6 +13,7 @@ import {
   resolveBackupStorage,
   resolveSecret,
 } from "@ha-manager/db";
+import { etcdImage, patroniImage } from "@ha-manager/ssh-executor";
 import { z } from "zod";
 import { buildDatabaseProvisioningSql } from "../web/lib/pg-databases";
 import { type ClusterSshRequest, executeClusterSshRequest } from "./executor";
@@ -226,8 +227,7 @@ export function buildClusterFiles(
       .join(",");
     const dataVolume = volumeName(context.id, consensus.name, "etcd");
     services.push(`  etcd:
-    image: "quay.io/coreos/etcd:v3.6.11"
-    pull_policy: never
+    image: ${quote(etcdImage)}
     container_name: ${quote(`${composeProject}-etcd`)}
     user: "0:0"
     restart: unless-stopped
@@ -262,8 +262,7 @@ export function buildClusterFiles(
   if (placement) {
     const dataVolume = volumeName(context.id, placement.memberName, "pgdata");
     services.push(`  patroni:
-    image: "ha-manager:lab-patroni"
-    pull_policy: never
+    image: ${quote(patroniImage)}
     container_name: ${quote(`${composeProject}-patroni`)}
     restart: unless-stopped
     network_mode: host
@@ -1414,7 +1413,7 @@ export async function executeClusterStep(
       serverId,
       (actionId) => {
         const deadline = new Date(
-          Date.now() + (step.action === "clusterApply" ? 60_000 : 25_000),
+          Date.now() + (step.action === "clusterApply" ? 300_000 : 25_000),
         ).toISOString();
         if (step.action === "clusterStage") {
           files = buildClusterFiles(context, serverId);

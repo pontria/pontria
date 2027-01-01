@@ -206,7 +206,6 @@ done
     "compose.yml": `services:
   pool:
     image: ${pgbouncerImage}
-    pull_policy: never
     network_mode: host
     entrypoint: ["/usr/bin/pgbouncer"]
     command: ["/run/ha/current/configs/pgbouncer.ini"]
@@ -222,7 +221,6 @@ done
       - /tmp
   health:
     image: ${pgbouncerImage}
-    pull_policy: never
     network_mode: host
     entrypoint: ["/bin/sh", "/run/ha/current/health/health.sh"]
     restart: unless-stopped

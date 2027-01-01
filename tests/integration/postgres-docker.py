@@ -194,6 +194,7 @@ def experiment(access_test=None, databases=None, extra_env=None, lab_setup=None)
         variables.write_text("\n".join((
             f"BETTER_AUTH_URL={origin}", f"BETTER_AUTH_SECRET={auth_secret}",
             f"HA_MASTER_KEY={master_key}", f"HA_BOOTSTRAP_TOKEN={token}",
+            f"HA_LAB_PATRONI_IMAGE={PATRONI_IMAGE}", f"HA_LAB_ETCD_IMAGE={ETCD_LOCAL_TAG}",
             *(f"{key}={value}" for key, value in (extra_env or {}).items()), "",
         )), encoding="utf8")
 

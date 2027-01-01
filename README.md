@@ -95,7 +95,7 @@ docker run -d --name pontria --env-file .env.release \
   pontria:local
 ```
 
-Open `http://127.0.0.1:3000`, create the first administrator account with the bootstrap token, then remove `HA_BOOTSTRAP_TOKEN` from the environment. See [Docker Compose deployment](docs/deployment.md) for HTTPS setup or [Coolify deployment](docs/deploy-coolify.md) for the Coolify template.
+Open `http://127.0.0.1:3000`, create the first administrator account with the bootstrap token, then remove `HA_BOOTSTRAP_TOKEN` from the environment. For remote access, see the [standalone Docker Compose HTTPS guide](docs/deployment.md#configure-https) or the [Coolify template](docs/deploy-coolify.md), which gets the public HTTPS origin from Coolify and routes traffic to the internal port `3000`.
 
 Expose Pontria only behind an HTTPS reverse proxy for remote access. The API and its OpenAPI documentation are served at `/api/v1` and `/api/v1/openapi.json`.
 

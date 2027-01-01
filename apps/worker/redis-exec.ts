@@ -8,6 +8,7 @@ import {
   redisTuningSchema,
 } from "@ha-manager/contracts";
 import { type database, Prisma, resolveSecret } from "@ha-manager/db";
+import { redisImage } from "@ha-manager/ssh-executor";
 import type { z } from "zod";
 import { type ClusterSshRequest, executeClusterSshRequest } from "./executor";
 import type { ClusterPki } from "./patroni";
@@ -366,8 +367,7 @@ export function buildRedisClusterFiles(
   if (placement) {
     const dataVolume = `${projectName}-${placement.memberName}-data`;
     services.push(`  redis:
-    image: "redis:8.4.10"
-    pull_policy: never
+    image: ${quote(redisImage)}
     container_name: ${quote(`${composeProject}-redis`)}
     restart: unless-stopped
     network_mode: host
@@ -383,8 +383,7 @@ export function buildRedisClusterFiles(
   if (consensus) {
     const sentinelVolume = `${projectName}-${consensus.name}-sentinel`;
     services.push(`  sentinel:
-    image: "redis:8.4.10"
-    pull_policy: never
+    image: ${quote(redisImage)}
     container_name: ${quote(`${composeProject}-sentinel`)}
     restart: unless-stopped
     network_mode: host
@@ -1219,7 +1218,7 @@ export async function executeRedisClusterStep(
       serverId,
       (actionId) => {
         const deadline = new Date(
-          Date.now() + (step.action === "clusterApply" ? 60_000 : 25_000),
+          Date.now() + (step.action === "clusterApply" ? 300_000 : 25_000),
         ).toISOString();
         if (step.action === "clusterStage") {
           const files = buildRedisClusterFiles(context, serverId);

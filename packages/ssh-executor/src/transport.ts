@@ -1705,7 +1705,7 @@ async function applyClusterNode(
     target,
     bastion,
     request,
-    60_000,
+    300_000,
     async (session) => {
       const { config, deadline, start } = session;
       const namespace = clusterNodeNamespace(
@@ -1959,10 +1959,7 @@ async function runClusterBackup(
   const composeProject = namespace.project;
   const finalRoot = `${namespace.root}/final`;
   const backupVolume = `${project}-${request.memberName}-pgbackrest`;
-  const backupImage = "ha-manager:lab-patroni";
-  const redisImage =
-    process.env.HA_LAB_REDIS_IMAGE ??
-    "redis:8.4.10@sha256:e27dca3017a2e3f5d4aae584ad19e44657ffcb9ec0d39baabba471ea3946a2e6";
+  const backupImage = patroniImage;
   const mutation =
     request.effect === "initStanza" ||
     request.effect === "pgBackup" ||
@@ -2623,6 +2620,17 @@ export const accessProxyImage =
 export const pgbouncerImage =
   process.env.HA_LAB_PGBOUNCER_IMAGE ??
   "docker.io/edoburu/pgbouncer@sha256:001ba8507c02529935f25116d7ca678b95a1112c7b1d8b682f6d986b8c76f28c";
+
+export const patroniImage =
+  process.env.HA_LAB_PATRONI_IMAGE ?? "ghcr.io/pontria/patroni:5.0.0";
+
+export const etcdImage =
+  process.env.HA_LAB_ETCD_IMAGE ??
+  "quay.io/coreos/etcd:v3.6.11@sha256:6ae247c7666ceec554c51ba1f9bc8dd2212f975370dbd65710c9ca0e36ae1fff";
+
+export const redisImage =
+  process.env.HA_LAB_REDIS_IMAGE ??
+  "redis:8.4.10@sha256:e27dca3017a2e3f5d4aae584ad19e44657ffcb9ec0d39baabba471ea3946a2e6";
 
 async function runAccessProxy(
   target: Target,
