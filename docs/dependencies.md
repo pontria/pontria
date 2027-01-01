@@ -50,20 +50,20 @@ The **Geist Sans** and **Geist Mono** fonts are loaded via `next/font/google` an
 
 Images are pinned by tag and digest in `infra/` (see also `infra/lab/engine-candidates.yaml` for the lab).
 
-| Component                       | Version                          | License                                        | Source                             |
-| ------------------------------- | -------------------------------- | ---------------------------------------------- | ---------------------------------- |
-| PostgreSQL                      | 18.7                             | PostgreSQL License                             | https://www.postgresql.org/        |
-| Patroni (`ghcr.io/pontria/patroni:5.0.0`) | 5.0.0                   | MIT                                            | https://github.com/patroni/patroni |
-| etcd                            | 3.6.11                           | Apache-2.0                                     | https://etcd.io/                   |
-| Redis                           | 8.4.10                           | RSALv2 / SSPLv1 / AGPLv3 at your choice        | https://redis.io/legal/licenses/   |
-| HAProxy                         | 3.2.29                           | GPL-2.0-or-later with exceptions               | https://www.haproxy.org/           |
-| PgBouncer                       | 1.26.2 (edoburu/pgbouncer image) | ISC (and Alpine/PostgreSQL/OpenSSL components) | https://www.pgbouncer.org/         |
-| pgBackRest                      | 2.60.2                           | MIT                                            | https://pgbackrest.org/            |
-| Docker Engine / Compose (lab)   | 29.10.2                          | Apache-2.0                                     | https://www.docker.com/            |
-| Debian (base image and lab)     | 13.8                             | DFSG (multiple free licenses)                  | https://www.debian.org/            |
-| OpenSSH (client/server)         | Debian 13 package                | BSD and third-party licenses                   | https://www.openssh.com/           |
-| `motoserver/moto` (S3 lab only) | latest                           | Apache-2.0                                     | https://github.com/getmoto/moto    |
-| Resend API                      | external service                 | provider terms                                 | https://resend.com/docs/           |
+| Component                                 | Version                          | License                                        | Source                             |
+| ----------------------------------------- | -------------------------------- | ---------------------------------------------- | ---------------------------------- |
+| PostgreSQL                                | 18.7                             | PostgreSQL License                             | https://www.postgresql.org/        |
+| Patroni (`ghcr.io/pontria/patroni:5.0.0`) | 5.0.0                            | MIT                                            | https://github.com/patroni/patroni |
+| etcd                                      | 3.6.11                           | Apache-2.0                                     | https://etcd.io/                   |
+| Redis                                     | 8.4.10                           | RSALv2 / SSPLv1 / AGPLv3 at your choice        | https://redis.io/legal/licenses/   |
+| HAProxy                                   | 3.2.29                           | GPL-2.0-or-later with exceptions               | https://www.haproxy.org/           |
+| PgBouncer                                 | 1.26.2 (edoburu/pgbouncer image) | ISC (and Alpine/PostgreSQL/OpenSSL components) | https://www.pgbouncer.org/         |
+| pgBackRest                                | 2.60.2                           | MIT                                            | https://pgbackrest.org/            |
+| Docker Engine / Compose (lab)             | 29.10.2                          | Apache-2.0                                     | https://www.docker.com/            |
+| Debian (base image and lab)               | 13.8                             | DFSG (multiple free licenses)                  | https://www.debian.org/            |
+| OpenSSH (client/server)                   | Debian 13 package                | BSD and third-party licenses                   | https://www.openssh.com/           |
+| `motoserver/moto` (S3 lab only)           | latest                           | Apache-2.0                                     | https://github.com/getmoto/moto    |
+| Resend API                                | external service                 | provider terms                                 | https://resend.com/docs/           |
 
 Redis 8 is distributed under a triple license; the image used by clusters is pulled from Docker Hub and is not redistributed by Pontria. Check applicable obligations before any redistribution or hosted offering.
 
